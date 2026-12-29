@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univers de Manuella • Travail + Prière 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        honey: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                            700: '#92400E',
+                        },
+                        charcoal: '#2C241E',
+                        muted: '#6E6259',
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px rgba(180, 83, 9, 0.06)',
+                        card: '0 4px 20px rgba(44, 36, 30, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Background subtle warm glow */
+        body {
+            background-color: #FDFBF7;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(254, 243, 199, 0.65) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(253, 230, 138, 0.35) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(254, 243, 199, 0.5) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #2C241E;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floral Bloom Animation for Splash Screen */
+        @keyframes bloom {
+            0% { transform: scale(0.85) rotate(-8deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .animate-bloom {
+            animation: bloom 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Smooth tab transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #FDE68A;
+            height: 6px;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #D97706;
+            height: 16px;
+            width: 16px;
+            border-radius: 9999px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);
+        }
+
+        /* Custom Checkbox */
+        .custom-checkbox:checked {
+            background-color: #D97706;
+            border-color: #D97706;
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+
+        /* Hide scrollbars cleanly where needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-cream transition-all duration-700" style="background-image: radial-gradient(circle at center, #FEF3C7 0%, #FDFBF7 70%);">
+        <div class="max-w-md w-full flex flex-col items-center text-center animate-bloom">
+            <!-- Minimalist Golden Floral SVG -->
+            <div class="relative w-44 h-44 mb-6 flex items-center justify-center animate-float">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm">
+                    <defs>
+                        <radialGradient id="petalGrad" cx="50%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFFBEB"/>
+                            <stop offset="60%" stop-color="#FDE68A"/>
+                            <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85"/>
+                        </radialGradient>
+                        <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#92400E"/>
+                            <stop offset="100%" stop-color="#D97706"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Petals -->
+                    <g fill="url(#petalGrad)" stroke="#D97706" stroke-width="0.6" stroke-opacity="0.4">
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(0 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(72 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(144 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(216 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(288 100 100)"/>
+                    </g>
+                    <!-- Inner Delicate Ring -->
+                    <circle cx="100" cy="100" r="22" fill="none" stroke="#B45309" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+                    <!-- Flower Center -->
+                    <circle cx="100" cy="100" r="14" fill="url(#centerGrad)"/>
+                    <circle cx="96" cy="96" r="2" fill="#FEF3C7"/>
+                    <circle cx="105" cy="97" r="1.8" fill="#FEF3C7"/>
+                    <circle cx="100" cy="105" r="2" fill="#FEF3C7"/>
+                </svg>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.25em] text-honey-600 font-semibold mb-2">Bienvenue dans l'univers de</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal mb-3 tracking-tight">Manuella</h1>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-honey-200 text-sm font-medium text-charcoal shadow-sm mb-8">
+                <span>Travail + Prière</span>
+                <span class="text-honey-500">•</span>
+                <span class="font-semibold text-honey-600">2027</span>
+            </div>
+
+            <button onclick="enterApp()" class="group relative inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-charcoal text-cream font-medium text-base shadow-lg hover:bg-honey-600 transition-all duration-300 active:scale-95">
+                <span>Entrer</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP LAYOUT ==================== -->
+    <div id="main-app" class="flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 md:pb-12 opacity-0 transition-opacity duration-500">
+        
+        <!-- Top Header & Desktop Navigation -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('accueil')">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-honey-100 to-honey-200 border border-honey-300/60 flex items-center justify-center shadow-sm">
+                        <span class="font-serif font-bold text-honey-700 text-lg">M</span>
+                    </div>
+                    <div>
+                        <h2 class="font-serif font-bold text-lg text-charcoal leading-tight">Univers de Manuella</h2>
+                        <p class="text-xs text-muted font-medium">Travail + Prière • 2027</p>
+                    </div>
+                </div>
+                <!-- Mobile Year Badge -->
+                <span class="md:hidden px-3 py-1 rounded-full bg-white border border-honey-200 text-xs font-semibold text-honey-700 shadow-sm">2027</span>
+            </div>
+
+            <!-- Desktop Pill Navigation -->
+            <nav class="hidden md:flex items-center gap-1 bg-white/90 backdrop-blur-md p-1.5 rounded-full border border-honey-200/80 shadow-card">
+                <button data-tab="accueil" class="nav-btn active px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-charcoal bg-honey-100">
+                    <i data-lucide="home" class="w-4 h-4"></i> Accueil
+                </button>
+                <button data-tab="aujourdhui" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-charcoal hover:bg-honey-50">
+                    <i data-lucide="sun" class="w-4 h-4"></i> Aujourd'hui
+                </button>
+                <button data-tab="objectifs" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-charcoal hover:bg-honey-50">
+                    <i data-lucide="target" class="w-4 h-4"></i> Objectifs
+                </button>
+                <button data-tab="listes" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-charcoal hover:bg-honey-50">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i> Listes
+                </button>
+                <button data-tab="vision" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-charcoal hover:bg-honey-50">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Vision board
+                </button>
+                <button data-tab="bilan" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-charcoal hover:bg-honey-50">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Bilan
+                </button>
+            </nav>
+        </header>
+
+        <!-- ==================== TAB CONTENT ==================== -->
+        <main class="flex-1">
+
+            <!-- 1. ONGLET ACCUEIL -->
+            <section id="tab-accueil" class="tab-panel active space-y-6">
+                <!-- Greeting Hero Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-honey-200/80 shadow-soft relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-48 h-48 bg-honey-100/60 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <p id="current-date" class="text-xs font-semibold uppercase tracking-wider text-honey-600 mb-1.5">Mardi 29 décembre 2026</p>
+                            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-2">Bonjour Manuella</h1>
+                            <p id="daily-quote" class="text-sm sm:text-base text-muted italic max-w-xl">« Avec la prière pour ancrage et le travail pour élan, 2027 sera ton année d'épanouissement. »</p>
+                        </div>
+                        <button onclick="switchTab('aujourdhui')" class="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-honey-500 text-white text-sm font-medium shadow-sm hover:bg-honey-600 transition-all active:scale-95">
+                            <span>Ouvrir ma journée</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2027 en chiffres -->
+                <div>
+                    <h3 class="font-serif text-xl font-semibold text-charcoal mb-3.5 flex items-center gap-2">
+                        <span>2027 en chiffres</span>
+                    </h3>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-honey-200/70 shadow-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-muted">Tâches complétées</span>
+                                <span class="w-8 h-8 rounded-full bg-honey-50 flex items-center justify-center text-honey-600">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p id="kpi-tasks" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">0</p>
+                            <p class="text-xs text-muted mt-1">Aujourd'hui</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-honey-200/70 shadow-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-muted">Objectifs 2027</span>
+                                <span class="w-8 h-8 rounded-full bg-honey-50 flex items-center justify-center text-honey-600">
+                                    <i data-lucide="target" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p id="kpi-goals" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">0%</p>
+                            <p class="text-xs text-muted mt-1">Progression globale</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-honey-200/70 shadow-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-muted">Série d'habitudes</span>
+                                <span class="w-8 h-8 rounded-full bg-honey-50 flex items-center justify-center text-honey-600">
+                                    <i data-lucide="flame" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p id="kpi-streak" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">7 j</p>
+                            <p class="text-xs text-muted mt-1">Constance active</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-honey-200/70 shadow-card">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-muted">Équilibre de vie</span>
+                                <span class="w-8 h-8 rounded-full bg-honey-50 flex items-center justify-center text-honey-600">
+                                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <p id="kpi-balance" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">7.8<span class="text-sm font-sans text-muted font-normal">/10</span></p>
+                            <p class="text-xs text-muted mt-1">Score moyen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Priorités & Mini Graphique -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <!-- Priorités du jour -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-lg font-semibold text-charcoal">Priorités du jour</h3>
+                            <button onclick="switchTab('aujourdhui')" class="text-xs font-semibold text-honey-600 hover:text-honey-700">Tout voir →</button>
+                        </div>
+                        <div id="home-priorities-list" class="space-y-2.5 flex-1">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Mini Graphique d'avancement hebdomadaire -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-lg font-semibold text-charcoal">Avancement de la semaine</h3>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-honey-50 text-honey-700 border border-honey-200">2027</span>
+                        </div>
+                        <div id="home-weekly-chart" class="w-full h-44 flex items-end justify-between gap-2 pt-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ONGLET AUJOURD'HUI -->
+            <section id="tab-aujourdhui" class="tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h1 class="font-serif text-3xl font-bold text-charcoal">Aujourd'hui</h1>
+                        <p class="text-sm text-muted">Concentre-toi sur l'essentiel avec paix et discipline.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Left Column: Routine & Tâches -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- Routine quotidienne -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                            <h3 class="font-serif text-lg font-semibold text-charcoal mb-4 flex items-center gap-2">
+                                <i data-lucide="sun" class="w-5 h-5 text-honey-500"></i>
+                                Ma Routine
+                            </h3>
+                            <div id="routine-container" class="space-y-4">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Liste de tâches du jour -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <h3 class="font-serif text-lg font-semibold text-charcoal flex items-center gap-2">
+                                    <i data-lucide="check-square" class="w-5 h-5 text-honey-500"></i>
+                                    Mes tâches du jour
+                                </h3>
+                                <!-- Filter pills -->
+                                <div class="flex items-center gap-1 bg-cream p-1 rounded-full border border-honey-200/60">
+                                    <button onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1 rounded-full text-xs font-medium bg-white text-charcoal shadow-sm">Toutes</button>
+                                    <button onclick="setTaskFilter('active')" id="filter-active" class="task-filter px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-charcoal">En cours</button>
+                                    <button onclick="setTaskFilter('done')" id="filter-done" class="task-filter px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-charcoal">Terminées</button>
+                                </div>
+                            </div>
+
+                            <!-- Add Task Form (Perfectly Aligned) -->
+                            <form onsubmit="addTask(event)" class="flex items-center gap-2 mb-4">
+                                <input id="new-task-input" type="text" placeholder="Ajouter une nouvelle tâche..." class="flex-1 h-11 px-4 rounded-xl bg-cream border border-honey-200 text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-honey-400/50 focus:border-honey-400">
+                                <button type="submit" class="h-11 px-4 sm:px-5 rounded-xl bg-honey-500 hover:bg-honey-600 text-white text-sm font-medium inline-flex items-center gap-1.5 shrink-0 transition-all active:scale-95">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Ajouter</span>
+                                </button>
+                            </form>
+
+                            <div id="tasks-list" class="space-y-2.5">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Habitudes & Gratitude -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Habitudes -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-serif text-lg font-semibold text-charcoal flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-honey-500"></i>
+                                    Habitudes du jour
+                                </h3>
+                                <span id="habits-counter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-honey-50 text-honey-700 border border-honey-200">0/5</span>
+                            </div>
+                            <div id="habits-list" class="space-y-2.5">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Note de gratitude / Prière -->
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2 flex items-center gap-2">
+                                <i data-lucide="heart" class="w-5 h-5 text-honey-500"></i>
+                                Prière & Gratitude
+                            </h3>
+                            <p class="text-xs text-muted mb-3">Écris une intention, une prière ou 3 choses pour lesquelles tu es reconnaissante aujourd'hui.</p>
+                            <textarea id="gratitude-note" oninput="saveGratitude()" rows="5" placeholder="Seigneur, merci pour..." class="w-full p-3.5 rounded-xl bg-cream border border-honey-200 text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-honey-400/50 resize-none leading-relaxed"></textarea>
+                            <p id="gratitude-saved" class="text-[11px] text-honey-600 font-medium mt-2 text-right opacity-0 transition-opacity">Sauvegardé automatiquement ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ONGLET OBJECTIFS -->
+            <section id="tab-objectifs" class="tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="font-serif text-3xl font-bold text-charcoal">Mes objectifs 2027</h1>
+                        <p class="text-sm text-muted">Ajuste ta progression au fil des mois et célèbre chaque pas.</p>
+                    </div>
+                    <button onclick="openGoalModal()" class="self-start sm:self-auto h-11 px-5 rounded-xl bg-charcoal text-cream text-sm font-medium inline-flex items-center gap-2 shadow-sm hover:bg-honey-600 transition-all active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Ajouter un objectif</span>
+                    </button>
+                </div>
+
+                <div id="goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- 4. ONGLET LISTES -->
+            <section id="tab-listes" class="tab-panel space-y-6">
+                <div>
+                    <h1 class="font-serif text-3xl font-bold text-charcoal">Mes Listes</h1>
+                    <p class="text-sm text-muted">Tout ce qui t'inspire, à lire, à visiter ou à ne pas oublier.</p>
+                </div>
+
+                <div id="lists-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- 5. ONGLET VISION BOARD -->
+            <section id="tab-vision" class="tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="font-serif text-3xl font-bold text-charcoal">Vision board 2027</h1>
+                        <p class="text-sm text-muted">Visualise la femme que tu es en train de devenir.</p>
+                    </div>
+                    <button onclick="openVisionModal()" class="self-start sm:self-auto h-11 px-5 rounded-xl bg-honey-500 text-white text-sm font-medium inline-flex items-center gap-2 shadow-sm hover:bg-honey-600 transition-all active:scale-95">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Ajouter un rêve</span>
+                    </button>
+                </div>
+
+                <div id="vision-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- 6. ONGLET BILAN -->
+            <section id="tab-bilan" class="tab-panel space-y-6">
+                <div>
+                    <h1 class="font-serif text-3xl font-bold text-charcoal">Bilan 2027</h1>
+                    <p class="text-sm text-muted">Prends du recul sur tes progrès et ton équilibre de vie.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Graphique barres de la semaine -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-1">Tâches accomplies cette semaine</h3>
+                        <p class="text-xs text-muted mb-5">Aperçu quotidien de ta constance</p>
+                        <div id="bilan-weekly-chart" class="w-full h-52 flex items-end justify-between gap-2.5 pt-6">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Life Balance Interactive -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif text-lg font-semibold text-charcoal">Life Balance 2027</h3>
+                                <p class="text-xs text-muted">Ajuste tes scores selon ton ressenti (0 à 10)</p>
+                            </div>
+                            <span id="bilan-avg-badge" class="px-3 py-1 rounded-full bg-honey-100 text-honey-700 font-bold text-sm">7.8/10</span>
+                        </div>
+                        <div id="life-balance-container" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Réflexion mensuelle -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2 flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-honey-500"></i>
+                            Ce dont je suis fière
+                        </h3>
+                        <textarea id="reflection-proud" oninput="saveReflections()" rows="4" placeholder="Mes victoires, petites et grandes..." class="w-full p-3.5 rounded-xl bg-cream border border-honey-200 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-honey-400/50 resize-none"></textarea>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-charcoal mb-2 flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-honey-500"></i>
+                            À améliorer pour la suite
+                        </h3>
+                        <textarea id="reflection-improve" oninput="saveReflections()" rows="4" placeholder="Ce que je peux ajuster avec douceur..." class="w-full p-3.5 rounded-xl bg-cream border border-honey-200 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-honey-400/50 resize-none"></textarea>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-honey-200/80 px-2 pt-2 pb-safe shadow-[0_-4px_20px_rgba(44,36,30,0.06)]">
+        <div class="flex items-center justify-around">
+            <button data-tab="accueil" class="mobile-nav-btn active flex flex-col items-center gap-1 p-2 rounded-xl text-honey-600">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Accueil</span>
+            </button>
+            <button data-tab="aujourdhui" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted">
+                <i data-lucide="sun" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Aujourd'hui</span>
+            </button>
+            <button data-tab="objectifs" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted">
+                <i data-lucide="target" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Objectifs</span>
+            </button>
+            <button data-tab="listes" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted">
+                <i data-lucide="list-checks" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Listes</span>
+            </button>
+            <button data-tab="vision" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Vision</span>
+            </button>
+            <button data-tab="bilan" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Bilan</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Add Goal Modal -->
+    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-honey-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-bold text-charcoal">Nouvel objectif 2027</h3>
+                <button onclick="closeModal('goal-modal')" class="p-1.5 rounded-full hover:bg-cream text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="addGoal(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Titre de l'objectif</label>
+                    <input id="goal-title" type="text" required placeholder="Ex: Épargner pour mon projet" class="w-full h-11 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Catégorie</label>
+                    <select id="goal-category" class="w-full h-11 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                        <option value="Carrière & Finances">Carrière & Finances</option>
+                        <option value="Spiritualité & Paix">Spiritualité & Paix</option>
+                        <option value="Santé & Sport">Santé & Sport</option>
+                        <option value="Apprentissage & Voyages">Apprentissage & Voyages</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-cream">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-honey-500 text-white hover:bg-honey-600">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Vision Modal -->
+    <div id="vision-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-honey-200">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-bold text-charcoal">Ajouter un rêve 2027</h3>
+                <button onclick="closeModal('vision-modal')" class="p-1.5 rounded-full hover:bg-cream text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="addVision(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Titre</label>
+                    <input id="vision-title" type="text" required placeholder="Ex: Indépendance financière" class="w-full h-11 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Phrase d'affirmation</label>
+                    <input id="vision-affirmation" type="text" required placeholder="Ex: J'attire l'abondance avec sérénité." class="w-full h-11 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Icône (Emoji)</label>
+                    <input id="vision-emoji" type="text" maxlength="2" value="✨" class="w-full h-11 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('vision-modal')" class="px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:bg-cream">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-honey-500 text-white hover:bg-honey-600">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'univers_manuella_2027_v1';
+
+        const defaultData = {
+            routine: [
+                { id: 'r1', period: 'Matin • Travail + Prière', text: 'Temps de prière et silence', done: true },
+                { id: 'r2', period: 'Matin • Travail + Prière', text: 'Définir mes 3 priorités du jour', done: false },
+                { id: 'r3', period: 'Journée', text: 'Session de travail concentré (Deep Work)', done: false },
+                { id: 'r4', period: 'Soir', text: 'Bilan de gratitude & repos sans écran', done: false }
+            ],
+            habits: [
+                { id: 'h1', name: 'Prière / Méditation', done: true },
+                { id: 'h2', name: 'Lecture 20 min', done: true },
+                { id: 'h3', name: 'Sport / Marche', done: false },
+                { id: 'h4', name: 'Hydratation (1.5L)', done: false },
+                { id: 'h5', name: 'Anglais (15 min)', done: false }
+            ],
+            tasks: [
+                { id: 't1', text: 'Finaliser mon plan d’objectifs 2027', done: true },
+                { id: 't2', text: 'Répondre aux messages importants', done: false },
+                { id: 't3', text: 'Préparer le budget mensuel', done: false },
+                { id: 't4', text: 'Écouter un podcast inspirant en anglais', done: false }
+            ],
+            gratitude: 'Seigneur, merci pour la santé, la paix intérieure et toutes les belles portes qui s’ouvrent pour 2027.',
+            goals: [
+                { id: 'g1', category: 'Carrière & Finances', title: 'Atteindre mon objectif d’épargne 30K', progress: 35 },
+                { id: 'g2', category: 'Spiritualité & Paix', title: 'Constance dans ma prière quotidienne', progress: 70 },
+                { id: 'g3', category: 'Santé & Sport', title: '3 séances de sport par semaine', progress: 50 },
+                { id: 'g4', category: 'Apprentissage & Voyages', title: 'Parler anglais avec fluidité', progress: 45 }
+            ],
+            lists: [
+                {
+                    id: 'l1',
+                    title: 'Livres à lire',
+                    icon: 'book-open',
+                    items: [
+                        { id: 'li1', text: 'Atomic Habits — James Clear', done: true },
+                        { id: 'li2', text: 'Les 4 accords toltèques', done: false }
+                    ]
+                },
+                {
+                    id: 'l2',
+                    title: 'Idées de voyages',
+                    icon: 'plane',
+                    items: [
+                        { id: 'li3', text: 'Zanzibar — Eau turquoise & repos', done: false },
+                        { id: 'li4', text: 'Dakar — Découverte & culture', done: false }
+                    ]
+                },
+                {
+                    id: 'l3',
+                    title: 'Gratitudes',
+                    icon: 'heart',
+                    items: [
+                        { id: 'li5', text: 'Ma famille et leur soutien précieux', done: true },
+                        { id: 'li6', text: 'Ma santé et mon énergie du matin', done: true }
+                    ]
+                },
+                {
+                    id: 'l4',
+                    title: 'Courses & À faire',
+                    icon: 'shopping-bag',
+                    items: [
+                        { id: 'li7', text: 'Fleurs fraîches pour le bureau', done: false },
+                        { id: 'li8', text: 'Nouveau carnet de notes 2027', done: false }
+                    ]
+                }
+            ],
+            vision: [
+                { id: 'v1', emoji: '💰', title: '30K Épargne', affirmation: 'Je gère mes finances avec sagesse et abondance.', bg: 'from-amber-100 to-yellow-50' },
+                { id: 'v2', emoji: '✈️', title: 'Voyage', affirmation: 'Je découvre le monde avec gratitude et curiosité.', bg: 'from-orange-100 to-amber-50' },
+                { id: 'v3', emoji: '🏡', title: 'Maison', affirmation: 'Je construis un foyer lumineux, doux et apaisant.', bg: 'from-yellow-100 to-cream' },
+                { id: 'v4', emoji: '🇬🇧', title: 'English Fluent', affirmation: 'Je m’exprime avec aisance et confiance en anglais.', bg: 'from-amber-50 to-orange-100' },
+                { id: 'v5', emoji: '✨', title: 'Ma voix & Confiance', affirmation: 'Ma voix compte et j’ose prendre ma place.', bg: 'from-yellow-100 to-amber-100' },
+                { id: 'v6', emoji: '🕊️', title: 'Sérénité', affirmation: 'La paix guide chacune de mes décisions en 2027.', bg: 'from-cream to-honey-100' }
+            ],
+            lifeBalance: [
+                { id: 'lb1', label: 'Spiritualité', score: 8.5 },
+                { id: 'lb2', label: 'Travail', score: 7.5 },
+                { id: 'lb3', label: 'Santé', score: 7.0 },
+                { id: 'lb4', label: 'Finances', score: 7.5 },
+                { id: 'lb5', label: 'Relations', score: 8.5 },
+                { id: 'lb6', label: 'Plaisir', score: 7.8 }
+            ],
+            weeklyTasks: [
+                { day: 'Lun', count: 5, pct: 80 },
+                { day: 'Mar', count: 6, pct: 95 },
+                { day: 'Mer', count: 4, pct: 65 },
+                { day: 'Jeu', count: 5, pct: 85 },
+                { day: 'Ven', count: 3, pct: 55 },
+                { day: 'Sam', count: 4, pct: 70 },
+                { day: 'Dim', count: 2, pct: 40 }
+            ],
+            reflectionProud: 'Avoir pris le temps de structurer ma vie autour de la prière et de mes vraies priorités.',
+            reflectionImprove: 'Être plus régulière sur mes séances de sport et couper mon téléphone plus tôt le soir.'
+        };
+
+        let appData = loadData();
+        let currentTaskFilter = 'all';
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {}
+            updateKPIs();
+        }
+
+        // Splash Screen Entry
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-app');
+            splash.style.opacity = '0';
+            splash.style.pointerEvents = 'none';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                main.style.opacity = '1';
+                lucide.createIcons();
+            }, 500);
+        }
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.add('active');
+
+            // Desktop nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-honey-100', 'text-charcoal');
+                    btn.classList.remove('text-muted');
+                } else {
+                    btn.classList.remove('bg-honey-100', 'text-charcoal');
+                    btn.classList.add('text-muted');
+                }
+            });
+
+            // Mobile nav styling
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('text-honey-600');
+                    btn.classList.remove('text-muted');
+                    btn.querySelector('span').classList.add('font-semibold');
+                } else {
+                    btn.classList.remove('text-honey-600');
+                    btn.classList.add('text-muted');
+                    btn.querySelector('span').classList.remove('font-semibold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Date Formatting
+        function setFormattedDate() {
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const dateStr = new Date().toLocaleDateString('fr-FR', options);
+            document.getElementById('current-date').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+        }
+
+        // KPIs Calculation
+        function updateKPIs() {
+            const completedTasks = appData.tasks.filter(t => t.done).length;
+            document.getElementById('kpi-tasks').textContent = completedTasks;
+
+            const avgGoal = appData.goals.length
+                ? Math.round(appData.goals.reduce((acc, g) => acc + g.progress, 0) / appData.goals.length)
+                : 0;
+            document.getElementById('kpi-goals').textContent = `${avgGoal}%`;
+
+            const doneHabits = appData.habits.filter(h => h.done).length;
+            document.getElementById('habits-counter').textContent = `${doneHabits}/${appData.habits.length}`;
+
+            const avgBalance = appData.lifeBalance.length
+                ? (appData.lifeBalance.reduce((acc, lb) => acc + Number(lb.score), 0) / appData.lifeBalance.length).toFixed(1)
+                : '0.0';
+            document.getElementById('kpi-balance').innerHTML = `${avgBalance}<span class="text-sm font-sans text-muted font-normal">/10</span>`;
+            document.getElementById('bilan-avg-badge').textContent = `${avgBalance}/10`;
+        }
+
+        // Render Home Priorities
+        function renderHomePriorities() {
+            const container = document.getElementById('home-priorities-list');
+            const topTasks = appData.tasks.slice(0, 3);
+            if (!topTasks.length) {
+                container.innerHTML = `<p class="text-sm text-muted italic py-4 text-center">Aucune priorité pour le moment.</p>`;
+                return;
+            }
+            container.innerHTML = topTasks.map(task => `
+                <label class="flex items-center gap-3 p-3 rounded-2xl bg-cream border border-honey-200/50 cursor-pointer hover:border-honey-300 transition-colors">
+                    <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-honey-300 bg-white shrink-0 transition-all cursor-pointer">
+                    <span class="text-sm font-medium ${task.done ? 'line-through text-muted' : 'text-charcoal'}">${task.text}</span>
+                </label>
+            `).join('');
+        }
+
+        // Render Weekly Bar Charts (Home & Bilan)
+        function renderWeeklyCharts() {
+            const html = appData.weeklyTasks.map(item => `
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <span class="text-[11px] font-semibold text-honey-700">${item.pct}%</span>
+                    <div class="w-full max-w-[34px] bg-honey-100 rounded-t-xl overflow-hidden flex items-end h-full">
+                        <div class="w-full bg-gradient-to-t from-honey-500 to-honey-300 rounded-t-xl transition-all duration-500" style="height: ${item.pct}%"></div>
+                    </div>
+                    <span class="text-xs font-medium text-muted">${item.day}</span>
+                </div>
+            `).join('');
+            document.getElementById('home-weekly-chart').innerHTML = html;
+            document.getElementById('bilan-weekly-chart').innerHTML = html;
+        }
+
+        // Routine
+        function renderRoutine() {
+            const container = document.getElementById('routine-container');
+            const periods = [...new Set(appData.routine.map(r => r.period))];
+            container.innerHTML = periods.map(period => `
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-honey-600 mb-2">${period}</p>
+                    <div class="space-y-2">
+                        ${appData.routine.filter(r => r.period === period).map(item => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl bg-cream border border-honey-200/50 cursor-pointer hover:border-honey-300 transition-colors">
+                                <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleRoutine('${item.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-honey-300 bg-white shrink-0 transition-all cursor-pointer">
+                                <span class="text-sm ${item.done ? 'line-through text-muted' : 'text-charcoal font-medium'}">${item.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleRoutine(id) {
+            const item = appData.routine.find(r => r.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveData();
+                renderRoutine();
+            }
+        }
+
+        // Habits
+        function renderHabits() {
+            const container = document.getElementById('habits-list');
+            container.innerHTML = appData.habits.map(h => `
+                <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-honey-200/50 cursor-pointer hover:border-honey-300 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${h.done ? 'checked' : ''} onchange="toggleHabit('${h.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-honey-300 bg-white shrink-0 transition-all cursor-pointer">
+                        <span class="text-sm ${h.done ? 'line-through text-muted' : 'text-charcoal font-medium'}">${h.name}</span>
+                    </div>
+                    ${h.done ? `<span class="text-[11px] font-semibold text-honey-600">Fait</span>` : ''}
+                </label>
+            `).join('');
+        }
+
+        function toggleHabit(id) {
+            const h = appData.habits.find(x => x.id === id);
+            if (h) {
+                h.done = !h.done;
+                saveData();
+                renderHabits();
+            }
+        }
+
+        // Tasks
+        function setTaskFilter(filter) {
+            currentTaskFilter = filter;
+            document.querySelectorAll('.task-filter').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+                btn.classList.add('text-muted');
+            });
+            const activeBtn = document.getElementById(`filter-${filter}`);
+            activeBtn.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+            activeBtn.classList.remove('text-muted');
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-list');
+            let filtered = appData.tasks;
+            if (currentTaskFilter === 'active') filtered = appData.tasks.filter(t => !t.done);
+            if (currentTaskFilter === 'done') filtered = appData.tasks.filter(t => t.done);
+
+            if (!filtered.length) {
+                container.innerHTML = `<p class="text-sm text-muted italic text-center py-6">Aucune tâche dans cette catégorie.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream border border-honey-200/50 group">
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer">
+                        <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-honey-300 bg-white shrink-0 transition-all cursor-pointer">
+                        <span class="text-sm ${task.done ? 'line-through text-muted' : 'text-charcoal font-medium'}">${task.text}</span>
+                    </label>
+                    <button onclick="deleteTask('${task.id}')" class="p-1.5 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Supprimer">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+            appData.tasks.unshift({ id: 't' + Date.now(), text, done: false });
+            input.value = '';
+            saveData();
+            renderTasks();
+            renderHomePriorities();
+        }
+
+        function toggleTask(id) {
+            const task = appData.tasks.find(t => t.id === id);
+            if (task) {
+                task.done = !task.done;
+                saveData();
+                renderTasks();
+                renderHomePriorities();
+            }
+        }
+
+        function deleteTask(id) {
+            appData.tasks = appData.tasks.filter(t => t.id !== id);
+            saveData();
+            renderTasks();
+            renderHomePriorities();
+        }
+
+        // Gratitude
+        function saveGratitude() {
+            appData.gratitude = document.getElementById('gratitude-note').value;
+            saveData();
+            const indicator = document.getElementById('gratitude-saved');
+            indicator.style.opacity = '1';
+            clearTimeout(window.gratitudeTimer);
+            window.gratitudeTimer = setTimeout(() => indicator.style.opacity = '0', 1800);
+        }
+
+        // Goals
+        function renderGoals() {
+            const container = document.getElementById('goals-container');
+            container.innerHTML = appData.goals.map(g => `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full bg-honey-50 text-honey-700 text-xs font-semibold border border-honey-200">${g.category}</span>
+                            <button onclick="deleteGoal('${g.id}')" class="text-muted hover:text-red-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-charcoal">${g.title}</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-muted font-medium">Progression</span>
+                            <span class="font-bold text-honey-600">${g.progress}%</span>
+                        </div>
+                        <input type="range" min="0" max="100" value="${g.progress}" oninput="updateGoalProgress('${g.id}', this.value)" class="w-full">
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateGoalProgress(id, val) {
+            const g = appData.goals.find(x => x.id === id);
+            if (g) {
+                g.progress = Number(val);
+                saveData();
+                renderGoals();
+            }
+        }
+
+        function openGoalModal() {
+            document.getElementById('goal-modal').classList.remove('hidden');
+            document.getElementById('goal-modal').classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function addGoal(e) {
+            e.preventDefault();
+            const title = document.getElementById('goal-title').value.trim();
+            const category = document.getElementById('goal-category').value;
+            if (!title) return;
+            appData.goals.push({ id: 'g' + Date.now(), title, category, progress: 0 });
+            document.getElementById('goal-title').value = '';
+            closeModal('goal-modal');
+            saveData();
+            renderGoals();
+        }
+
+        function deleteGoal(id) {
+            appData.goals = appData.goals.filter(g => g.id !== id);
+            saveData();
+            renderGoals();
+        }
+
+        // Lists
+        function renderLists() {
+            const container = document.getElementById('lists-container');
+            container.innerHTML = appData.lists.map(list => `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-honey-200/70 shadow-card flex flex-col">
+                    <h3 class="font-serif text-lg font-bold text-charcoal mb-4 flex items-center gap-2">
+                        <i data-lucide="${list.icon}" class="w-5 h-5 text-honey-500"></i>
+                        ${list.title}
+                    </h3>
+                    <form onsubmit="addListItem(event, '${list.id}')" class="flex items-center gap-2 mb-4">
+                        <input id="input-${list.id}" type="text" placeholder="Ajouter..." class="flex-1 h-10 px-3.5 rounded-xl bg-cream border border-honey-200 text-sm focus:outline-none focus:ring-2 focus:ring-honey-400">
+                        <button type="submit" class="h-10 px-3.5 rounded-xl bg-honey-500 hover:bg-honey-600 text-white text-sm font-medium shrink-0"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                    </form>
+                    <div class="space-y-2 flex-1">
+                        ${list.items.map(item => `
+                            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-honey-200/50">
+                                <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleListItem('${list.id}', '${item.id}')" class="custom-checkbox appearance-none w-4 h-4 rounded border-2 border-honey-300 bg-white shrink-0 transition-all cursor-pointer">
+                                    <span class="text-sm ${item.done ? 'line-through text-muted' : 'text-charcoal'}">${item.text}</span>
+                                </label>
+                                <button onclick="deleteListItem('${list.id}', '${item.id}')" class="text-muted hover:text-red-500 p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addListItem(e, listId) {
+            e.preventDefault();
+            const input = document.getElementById(`input-${listId}`);
+            const text = input.value.trim();
+            if (!text) return;
+            const list = appData.lists.find(l => l.id === listId);
+            if (list) {
+                list.items.push({ id: 'li' + Date.now(), text, done: false });
+                input.value = '';
+                saveData();
+                renderLists();
+            }
+        }
+
+        function toggleListItem(listId, itemId) {
+            const list = appData.lists.find(l => l.id === listId);
+            const item = list?.items.find(i => i.id === itemId);
+            if (item) {
+                item.done = !item.done;
+                saveData();
+                renderLists();
+            }
+        }
+
+        function deleteListItem(listId, itemId) {
+            const list = appData.lists.find(l => l.id === listId);
+            if (list) {
+                list.items = list.items.filter(i => i.id !== itemId);
+                saveData();
+                renderLists();
+            }
+        }
+
+        // Vision Board
+        function renderVision() {
+            const container = document.getElementById('vision-grid');
+            container.innerHTML = appData.vision.map(v => `
+                <div class="relative rounded-3xl p-6 bg-gradient-to-br ${v.bg} border border-honey-200/80 shadow-card flex flex-col justify-between min-h-[175px] group transition-transform hover:-translate-y-1">
+                    <button onclick="deleteVision('${v.id}')" class="absolute top-3 right-3 p-1.5 rounded-full bg-white/70 text-muted hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    <div class="text-4xl mb-3">${v.emoji}</div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal mb-1">${v.title}</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">${v.affirmation}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openVisionModal() {
+            document.getElementById('vision-modal').classList.remove('hidden');
+            document.getElementById('vision-modal').classList.add('flex');
+        }
+
+        function addVision(e) {
+            e.preventDefault();
+            const title = document.getElementById('vision-title').value.trim();
+            const affirmation = document.getElementById('vision-affirmation').value.trim();
+            const emoji = document.getElementById('vision-emoji').value.trim() || '✨';
+            if (!title) return;
+            appData.vision.push({
+                id: 'v' + Date.now(),
+                title,
+                affirmation,
+                emoji,
+                bg: 'from-amber-100 to-cream'
+            });
+            document.getElementById('vision-title').value = '';
+            document.getElementById('vision-affirmation').value = '';
+            closeModal('vision-modal');
+            saveData();
+            renderVision();
+        }
+
+        function deleteVision(id) {
+            appData.vision = appData.vision.filter(v => v.id !== id);
+            saveData();
+            renderVision();
+        }
+
+        // Life Balance
+        function renderLifeBalance() {
+            const container = document.getElementById('life-balance-container');
+            container.innerHTML = appData.lifeBalance.map(lb => `
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="font-medium text-charcoal">${lb.label}</span>
+                        <span class="font-bold text-honey-600">${lb.score}/10</span>
+                    </div>
+                    <input type="range" min="0" max="10" step="0.5" value="${lb.score}" oninput="updateLifeBalance('${lb.id}', this.value)" class="w-full">
+                </div>
+            `).join('');
+        }
+
+        function updateLifeBalance(id, val) {
+            const lb = appData.lifeBalance.find(x => x.id === id);
+            if (lb) {
+                lb.score = Number(val);
+                saveData();
+                renderLifeBalance();
+            }
+        }
+
+        // Reflections
+        function saveReflections() {
+            appData.reflectionProud = document.getElementById('reflection-proud').value;
+            appData.reflectionImprove = document.getElementById('reflection-improve').value;
+            saveData();
+        }
+
+        // Init App
+        window.addEventListener('DOMContentLoaded', () => {
+            setFormattedDate();
+            document.getElementById('gratitude-note').value = appData.gratitude || '';
+            document.getElementById('reflection-proud').value = appData.reflectionProud || '';
+            document.getElementById('reflection-improve').value = appData.reflectionImprove || '';
+            updateKPIs();
+            renderHomePriorities();
+            renderWeeklyCharts();
+            renderRoutine();
+            renderHabits();
+            renderTasks();
+            renderGoals();
+            renderLists();
+            renderVision();
+            renderLifeBalance();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
