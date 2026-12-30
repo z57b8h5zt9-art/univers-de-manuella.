@@ -8,20 +8,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Becoming Her" />
-  <link rel="apple-touch-icon" sizes="180x180" href="8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg?v=6" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Lora:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Lora:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #221438;
+      --bg-deep: #1E1035;
       --rose-soft: #F6DCE4;
       --lilac: #D8C3F0;
-      --violet: #7C4DFF;
+      --gold: #FDE68A;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top right, #5B2C99, #221438 65%);
+      background: radial-gradient(circle at 85% 5%, #7B3FA0 0%, #3B1D6E 42%, #1E1035 100%);
       color: #FDFBFE;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -29,18 +29,25 @@
     .font-display { font-family: 'Cormorant Garamond', serif; }
     .font-quote { font-family: 'Lora', serif; }
     .glass {
-      background: rgba(253, 251, 254, 0.10);
-      backdrop-filter: blur(14px);
+      background: rgba(253, 251, 254, 0.09);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(246, 220, 228, 0.22);
+    }
+    .glass-strong {
+      background: rgba(34, 20, 56, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(253, 230, 138, 0.28);
     }
     @keyframes floatPetal {
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-      15% { opacity: .85; }
+      15% { opacity: .8; }
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
     .petal {
       position: fixed; top: -10vh; pointer-events: none; z-index: 5;
-      animation: floatPetal var(--dur, 9s) linear infinite;
+      animation: floatPetal var(--dur, 10s) linear infinite;
     }
     .reduced-motion .petal, .reduced-motion * { animation: none !important; transition: none !important; }
   </style>
@@ -49,13 +56,13 @@
   <div id="petals"></div>
 
   <!-- ÉCRAN D'OUVERTURE -->
-  <section id="intro" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F6DCE4] via-[#B79CED] to-[#3B1D6E]">
-    <div class="max-w-md w-full rounded-3xl p-8 bg-[#221438]/65 backdrop-blur-xl border border-white/25 shadow-2xl">
-      <p class="text-xs uppercase tracking-[0.28em] text-[#F6DCE4] mb-2">2027–2031</p>
+  <section id="intro" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F6DCE4] via-[#B79CED] to-[#2B1452]">
+    <div class="max-w-md w-full rounded-[2rem] p-8 glass-strong shadow-2xl">
+      <p class="text-xs uppercase tracking-[0.32em] text-[#FDE68A] mb-2">2027–2031</p>
       <h1 class="font-display text-5xl font-semibold text-white tracking-wide">BECOMING HER</h1>
       <p class="font-quote italic text-[#F6DCE4] mt-3">Becoming the woman God created me to be.</p>
-      <p class="text-sm text-white/80 mt-2">A beautiful life is built one day at a time.</p>
-      <button id="openWorldBtn" class="mt-7 w-full py-3.5 rounded-full bg-gradient-to-r from-[#F6DCE4] to-[#D8C3F0] text-[#221438] font-semibold tracking-wider shadow-lg hover:scale-[1.02] transition">
+      <p class="text-xs text-white/80 mt-2">Espace personnel • Abidjan (XOF) • 10 modules</p>
+      <button id="openWorldBtn" class="mt-7 w-full py-3.5 rounded-full bg-gradient-to-r from-[#F6DCE4] via-[#E9D5FF] to-[#FDE68A] text-[#1E1035] font-semibold tracking-wider shadow-lg active:scale-[0.98] transition">
         OPEN MY WORLD
       </button>
       <button id="skipIntroBtn" class="mt-3 text-xs text-white/75 underline">Entrer directement</button>
@@ -63,20 +70,23 @@
   </section>
 
   <!-- APP PRINCIPALE -->
-  <div id="app" class="hidden max-w-6xl mx-auto px-4 py-6 pb-28">
-    <header class="glass rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 mb-6">
+  <div id="app" class="hidden max-w-6xl mx-auto px-4 py-5 pb-28">
+    <header class="glass rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 mb-5">
       <div>
         <p id="greeting" class="text-lg font-semibold text-[#F6DCE4]">Hello, Manuella!</p>
         <p id="clock" class="text-xs text-white/75">Africa/Abidjan</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="soundToggle" class="px-3 py-2 rounded-xl glass text-xs">Son : OFF</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="soundToggle" class="px-3 py-2 rounded-xl glass text-xs">Ambiance : OFF</button>
         <button id="motionToggle" class="px-3 py-2 rounded-xl glass text-xs">Animations : ON</button>
-        <button id="exportBtn" class="px-3 py-2 rounded-xl bg-[#7C4DFF] text-xs font-medium">Export JSON</button>
+        <button id="exportBtn" class="px-3 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-xs font-semibold">Export JSON</button>
+        <label class="px-3 py-2 rounded-xl glass text-xs cursor-pointer">
+          Import <input id="importInput" type="file" accept="application/json" class="hidden" />
+        </label>
       </div>
     </header>
 
-    <nav id="tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6"></nav>
+    <nav id="tabs" class="flex gap-2 overflow-x-auto pb-2 mb-5"></nav>
     <main id="view" class="space-y-5"></main>
   </div>
 
@@ -85,141 +95,451 @@
       'My World', 'Spiritual Life', 'Academic Life', 'Career', 'Finances',
       'Body & Beauty', 'Relationships', 'Memories', 'Vision 2027–2031', 'Settings'
     ];
-    const STORAGE_KEY = 'becoming_her_v1';
+    const STORAGE_KEY = 'becoming_her_v3';
+
     const defaultData = {
       activeTab: 'My World',
+      ownerName: 'Manuella',
       sound: false,
       reducedMotion: false,
-      priorities: ['Prière & gratitude', 'Révisions Droit privé', 'Suivi budget XOF'],
-      tasks: [{ id: 1, title: 'Préparer la journée (Abidjan)', done: false }],
-      habits: [{ id: 1, name: 'Méditation / Prière', done: false }, { id: 2, name: 'Hydratation & sport', done: false }],
-      prayers: [{ id: 1, text: 'Sagesse & paix pour 2027', answered: false }],
-      grades: [{ subject: 'Droit des affaires', score: 15, coef: 2 }, { subject: 'Fiscalité', score: 14, coef: 2 }],
+      dailyAffirmation: 'Je construis ma vie avec paix, discipline et grâce.',
+      priorities: [
+        { id: 1, text: 'Prière du matin & gratitude', done: false },
+        { id: 2, text: 'Bloc révision concentré (90 min)', done: false },
+        { id: 3, text: 'Vérifier les dépenses XOF du jour', done: false }
+      ],
+      tasks: [
+        { id: 1, title: 'Préparer le planning de la journée', done: false },
+        { id: 2, title: 'Envoyer un message encourageant', done: false }
+      ],
+      habits: [
+        { id: 1, name: 'Méditation / Prière', done: false },
+        { id: 2, name: '2L d’eau & mouvement', done: false },
+        { id: 3, name: 'Lecture / Étude', done: false }
+      ],
+      prayers: [
+        { id: 1, text: 'Discernement et paix intérieure pour 2027–2031', answered: false },
+        { id: 2, text: 'Réussite académique et opportunités alignées', answered: false }
+      ],
+      gratitude: ['Santé et famille', 'Un espace calme pour grandir'],
+      grades: [
+        { id: 1, subject: 'Matière principale A', score: 15.5, coef: 3 },
+        { id: 2, subject: 'Matière principale B', score: 14.5, coef: 2 }
+      ],
       targetAvg: 15,
-      career: [{ role: 'Stage Juridique / Tax', status: 'En cours' }],
-      transactions: [{ label: 'Allocation mensuelle', amount: 150000, type: 'in' }, { label: 'Transport & repas', amount: 35000, type: 'out' }],
-      bodyNote: 'Routine douce, sommeil prioritaire.',
-      relationNote: 'Appeler la famille ce week-end.',
-      memories: [{ year: '2027', caption: 'Lancement de BECOMING HER' }],
-      vision2027: 'Focus Master 1, discipline spirituelle, épargne régulière.'
+      career: [
+        { id: 1, title: 'Portfolio & CV à jour', status: 'En cours' },
+        { id: 2, title: 'Veille stages / mentors', status: 'À lancer' }
+      ],
+      transactions: [
+        { id: 1, label: 'Budget / Allocation', amount: 150000, type: 'in' },
+        { id: 2, label: 'Transport & repas', amount: 25000, type: 'out' }
+      ],
+      savingsGoal: 500000,
+      bodyChecklist: [
+        { id: 1, label: 'Nettoyage & hydratation visage', done: false },
+        { id: 2, label: 'Soin cheveux / protection', done: false },
+        { id: 3, label: 'Sommeil avant 23h', done: false }
+      ],
+      bodyNote: 'Routine douce, régularité avant perfection.',
+      relationships: [
+        { id: 1, name: 'Famille', note: 'Appel hebdomadaire & soutien mutuel' },
+        { id: 2, name: 'Cercle proche', note: 'Garder des limites saines et bienveillantes' }
+      ],
+      memories: [
+        { id: 1, year: '2027', title: 'Début de BECOMING HER', note: 'Première version en ligne sur GitHub Pages.' }
+      ],
+      visionPillars: {
+        '2027': 'Poser les fondations : habitudes, rigueur et clarté.',
+        '2028–2029': 'Expansion : compétences, réseau et autonomie financière.',
+        '2030–2031': 'Alignement : leadership serein et impact durable.'
+      }
     };
 
     let state = loadState();
+    let audioCtx = null, oscA = null, oscB = null, gainNode = null;
+
     function loadState() {
-      try { return { ...defaultData, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-      catch { return { ...defaultData }; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return {
+          ...defaultData,
+          ...parsed,
+          visionPillars: { ...defaultData.visionPillars, ...(parsed.visionPillars || {}) }
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
+    function toggleAmbientSound(enable) {
+      if (enable) {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = 0.025;
+          oscA = audioCtx.createOscillator();
+          oscB = audioCtx.createOscillator();
+          oscA.type = 'sine'; oscB.type = 'triangle';
+          oscA.frequency.value = 220; oscB.frequency.value = 329.63;
+          oscA.connect(gainNode); oscB.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          oscA.start(); oscB.start();
+        } catch {}
+      } else {
+        try { oscA?.stop(); oscB?.stop(); } catch {}
+        oscA = null; oscB = null;
+      }
+    }
+
     function updateClock() {
       const now = new Date();
-      const fmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', dateStyle: 'full', timeStyle: 'medium' });
-      const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Abidjan', hour: '2-digit', hour12: false }).format(now));
+      const fmt = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Africa/Abidjan', dateStyle: 'full', timeStyle: 'medium'
+      });
+      const hour = Number(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Abidjan', hour: '2-digit', hour12: false
+      }).format(now));
       const period = hour < 12 ? 'Good morning.' : hour < 18 ? 'Good afternoon.' : 'Good evening.';
-      document.getElementById('greeting').textContent = `Hello, Manuella! ${period}`;
+      document.getElementById('greeting').textContent = `Hello, ${state.ownerName}! ${period}`;
       document.getElementById('clock').textContent = `${fmt.format(now)} • Africa/Abidjan`;
     }
 
-    function spawnPetals(count = 16) {
+    function spawnPetals(count = 14) {
       if (state.reducedMotion) return;
       const wrap = document.getElementById('petals');
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
-        el.className = 'petal text-xl';
+        el.className = 'petal text-lg';
         el.textContent = i % 3 === 0 ? '✦' : '❀';
         el.style.left = Math.random() * 100 + 'vw';
-        el.style.setProperty('--dur', (7 + Math.random() * 7) + 's');
+        el.style.setProperty('--dur', (8 + Math.random() * 7) + 's');
         el.style.color = i % 2 === 0 ? '#F6DCE4' : '#FDE68A';
         wrap.appendChild(el);
-        setTimeout(() => el.remove(), 14000);
+        setTimeout(() => el.remove(), 15000);
       }
     }
+
+    function fmtXOF(n) { return `${Number(n || 0).toLocaleString('fr-FR')} FCFA`; }
 
     function renderTabs() {
       const nav = document.getElementById('tabs');
       nav.innerHTML = MODULES.map(m => `
-        <button data-tab="${m}" class="px-4 py-2 rounded-2xl text-xs whitespace-nowrap transition ${state.activeTab === m ? 'bg-[#F6DCE4] text-[#221438] font-semibold' : 'glass text-white/85'}">${m}</button>
+        <button data-tab="${m}" class="px-4 py-2 rounded-2xl text-xs whitespace-nowrap transition ${
+          state.activeTab === m ? 'bg-[#F6DCE4] text-[#1E1035] font-semibold shadow' : 'glass text-white/85'
+        }">${m}</button>
       `).join('');
-      nav.querySelectorAll('button').forEach(b => b.onclick = () => { state.activeTab = b.dataset.tab; saveState(); render(); });
+      nav.querySelectorAll('button').forEach(b => b.onclick = () => {
+        state.activeTab = b.dataset.tab;
+        saveState();
+        render();
+      });
     }
 
     function render() {
       document.body.classList.toggle('reduced-motion', state.reducedMotion);
-      document.getElementById('soundToggle').textContent = `Son : ${state.sound ? 'ON' : 'OFF'}`;
+      document.getElementById('soundToggle').textContent = `Ambiance : ${state.sound ? 'ON' : 'OFF'}`;
       document.getElementById('motionToggle').textContent = `Animations : ${state.reducedMotion ? 'OFF' : 'ON'}`;
+      updateClock();
       renderTabs();
+
       const view = document.getElementById('view');
       const tab = state.activeTab;
+      const inc = state.transactions.filter(t => t.type === 'in').reduce((a, b) => a + Number(b.amount), 0);
+      const out = state.transactions.filter(t => t.type === 'out').reduce((a, b) => a + Number(b.amount), 0);
+      const balance = inc - out;
+      const coefSum = state.grades.reduce((a, g) => a + Number(g.coef || 1), 0) || 1;
+      const avg = (state.grades.reduce((a, g) => a + Number(g.score) * Number(g.coef || 1), 0) / coefSum).toFixed(2);
+      const habitsDone = state.habits.filter(h => h.done).length;
 
       if (tab === 'My World') {
-        const inc = state.transactions.filter(t => t.type === 'in').reduce((a, b) => a + b.amount, 0);
-        const out = state.transactions.filter(t => t.type === 'out').reduce((a, b) => a + b.amount, 0);
-        const coefSum = state.grades.reduce((a, g) => a + g.coef, 0) || 1;
-        const avg = (state.grades.reduce((a, g) => a + g.score * g.coef, 0) / coefSum).toFixed(2);
         view.innerHTML = `
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="glass rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Solde XOF</p><p class="text-2xl font-bold mt-1">${(inc - out).toLocaleString('fr-FR')} FCFA</p></div>
-            <div class="glass rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Moyenne estimée</p><p class="text-2xl font-bold mt-1">${avg} / 20 (Obj. ${state.targetAvg})</p></div>
-            <div class="glass rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Prières actives</p><p class="text-2xl font-bold mt-1">${state.prayers.filter(p => !p.answered).length}</p></div>
+          <div class="glass rounded-3xl p-5">
+            <p class="text-xs uppercase tracking-widest text-[#FDE68A]">Affirmation du jour</p>
+            <p class="font-quote italic text-lg text-[#F6DCE4] mt-1">« ${state.dailyAffirmation} »</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass rounded-3xl p-4"><p class="text-xs text-[#F6DCE4]">Solde XOF</p><p class="text-xl font-bold mt-1">${fmtXOF(balance)}</p></div>
+            <div class="glass rounded-3xl p-4"><p class="text-xs text-[#F6DCE4]">Moyenne</p><p class="text-xl font-bold mt-1">${avg} / 20</p></div>
+            <div class="glass rounded-3xl p-4"><p class="text-xs text-[#F6DCE4]">Habitudes</p><p class="text-xl font-bold mt-1">${habitsDone} / ${state.habits.length}</p></div>
+            <div class="glass rounded-3xl p-4"><p class="text-xs text-[#F6DCE4]">Prières ouvertes</p><p class="text-xl font-bold mt-1">${state.prayers.filter(p => !p.answered).length}</p></div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="glass rounded-3xl p-5">
+              <h2 class="font-display text-2xl mb-3">Top 3 Priorités</h2>
+              <ul class="space-y-2">${state.priorities.map(p => `
+                <li class="flex items-center justify-between glass rounded-xl px-3 py-2 text-sm">
+                  <label class="flex items-center gap-2"><input type="checkbox" ${p.done ? 'checked' : ''} data-prio="${p.id}"/><span class="${p.done ? 'line-through opacity-60' : ''}">${p.text}</span></label>
+                </li>`).join('')}</ul>
+            </div>
+            <div class="glass rounded-3xl p-5">
+              <h2 class="font-display text-2xl mb-3">Tâches du jour</h2>
+              <div class="flex gap-2 mb-3">
+                <input id="taskInput" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm outline-none" placeholder="Ajouter une tâche..." />
+                <button id="addTask" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">+</button>
+              </div>
+              <ul class="space-y-2">${state.tasks.map(t => `
+                <li class="flex items-center justify-between glass rounded-xl px-3 py-2 text-sm">
+                  <label class="flex items-center gap-2"><input type="checkbox" ${t.done ? 'checked' : ''} data-task="${t.id}"/><span class="${t.done ? 'line-through opacity-60' : ''}">${t.title}</span></label>
+                  <button data-del-task="${t.id}" class="text-xs text-white/60">✕</button>
+                </li>`).join('')}</ul>
+            </div>
           </div>
           <div class="glass rounded-3xl p-5">
-            <h2 class="font-display text-2xl mb-3">Tâches du jour</h2>
-            <div class="flex gap-2 mb-3">
-              <input id="taskInput" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm outline-none" placeholder="Nouvelle tâche..." />
-              <button id="addTask" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#221438] text-sm font-semibold">Ajouter</button>
-            </div>
-            <ul class="space-y-2">${state.tasks.map(t => `<li class="flex items-center justify-between glass rounded-xl px-3 py-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" ${t.done ? 'checked' : ''} data-task="${t.id}"/><span class="${t.done ? 'line-through opacity-60' : ''}">${t.title}</span></label></li>`).join('')}</ul>
+            <h2 class="font-display text-2xl mb-3">Habitudes quotidiennes</h2>
+            <div class="flex flex-wrap gap-2">${state.habits.map(h => `
+              <button data-habit="${h.id}" class="px-4 py-2 rounded-2xl text-xs font-medium ${h.done ? 'bg-[#FDE68A] text-[#1E1035]' : 'glass text-white/85'}">${h.done ? '✓ ' : ''}${h.name}</button>
+            `).join('')}</div>
           </div>`;
+        view.querySelectorAll('[data-prio]').forEach(cb => cb.onchange = () => {
+          const it = state.priorities.find(x => x.id === Number(cb.dataset.prio));
+          if (it) { it.done = cb.checked; saveState(); render(); }
+        });
         document.getElementById('addTask').onclick = () => {
-          const val = document.getElementById('taskInput').value.trim();
-          if (!val) return;
-          state.tasks.unshift({ id: Date.now(), title: val, done: false });
+          const v = document.getElementById('taskInput').value.trim();
+          if (!v) return;
+          state.tasks.unshift({ id: Date.now(), title: v, done: false });
           saveState(); render();
         };
         view.querySelectorAll('[data-task]').forEach(cb => cb.onchange = () => {
-          const item = state.tasks.find(t => t.id === Number(cb.dataset.task));
-          if (item) { item.done = cb.checked; if (item.done) spawnPetals(8); saveState(); render(); }
+          const it = state.tasks.find(x => x.id === Number(cb.dataset.task));
+          if (it) { it.done = cb.checked; if (it.done) spawnPetals(6); saveState(); render(); }
         });
-      } else if (tab === 'Finances') {
-        const inc = state.transactions.filter(t => t.type === 'in').reduce((a, b) => a + b.amount, 0);
-        const out = state.transactions.filter(t => t.type === 'out').reduce((a, b) => a + b.amount, 0);
+        view.querySelectorAll('[data-del-task]').forEach(b => b.onclick = () => {
+          state.tasks = state.tasks.filter(x => x.id !== Number(b.dataset.delTask));
+          saveState(); render();
+        });
+        view.querySelectorAll('[data-habit]').forEach(b => b.onclick = () => {
+          const it = state.habits.find(x => x.id === Number(b.dataset.habit));
+          if (it) { it.done = !it.done; saveState(); render(); }
+        });
+      } else if (tab === 'Spiritual Life') {
         view.innerHTML = `
-          <div class="glass rounded-3xl p-5">
-            <h2 class="font-display text-2xl mb-3">Finances (XOF)</h2>
-            <p class="text-sm mb-4">Revenus : <b>${inc.toLocaleString('fr-FR')}</b> • Dépenses : <b>${out.toLocaleString('fr-FR')}</b> • Solde : <b>${(inc - out).toLocaleString('fr-FR')} FCFA</b></p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <input id="txLabel" placeholder="Libellé" class="rounded-xl px-3 py-2 bg-white/10 text-sm" />
-              <input id="txAmount" type="number" placeholder="Montant XOF" class="rounded-xl px-3 py-2 bg-white/10 text-sm" />
-              <select id="txType" class="rounded-xl px-3 py-2 bg-[#221438] text-sm"><option value="out">Dépense</option><option value="in">Revenu</option></select>
-              <button id="addTx" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#221438] text-sm font-semibold">Enregistrer</button>
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Carnet de prières</h2>
+            <div class="flex gap-2">
+              <input id="prayerInput" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm outline-none" placeholder="Nouvelle intention ou prière..." />
+              <button id="addPrayer" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Ajouter</button>
             </div>
-            <ul class="space-y-1.5 text-sm">${state.transactions.map(t => `<li class="flex justify-between glass rounded-xl px-3 py-2"><span>${t.label}</span><span>${t.type === 'in' ? '+' : '-'}${t.amount.toLocaleString('fr-FR')} FCFA</span></li>`).join('')}</ul>
+            <ul class="space-y-2">${state.prayers.map(p => `
+              <li class="flex items-center justify-between glass rounded-xl px-3 py-2 text-sm">
+                <label class="flex items-center gap-2"><input type="checkbox" ${p.answered ? 'checked' : ''} data-prayer="${p.id}"/><span class="${p.answered ? 'line-through text-[#FDE68A]' : ''}">${p.text}</span></label>
+                <span class="text-[11px] opacity-75">${p.answered ? 'Exaucée' : 'En cours'}</span>
+              </li>`).join('')}</ul>
+          </div>
+          <div class="glass rounded-3xl p-5 space-y-3">
+            <h2 class="font-display text-2xl">Gratitude</h2>
+            <div class="flex gap-2">
+              <input id="gratInput" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm outline-none" placeholder="Un motif de gratitude..." />
+              <button id="addGrat" class="px-4 py-2 rounded-xl bg-[#FDE68A] text-[#1E1035] text-sm font-semibold">Noter</button>
+            </div>
+            <div class="flex flex-wrap gap-2">${state.gratitude.map(g => `<span class="px-3 py-1.5 rounded-full glass text-xs">✦ ${g}</span>`).join('')}</div>
+          </div>`;
+        document.getElementById('addPrayer').onclick = () => {
+          const v = document.getElementById('prayerInput').value.trim();
+          if (!v) return;
+          state.prayers.unshift({ id: Date.now(), text: v, answered: false });
+          saveState(); render();
+        };
+        view.querySelectorAll('[data-prayer]').forEach(cb => cb.onchange = () => {
+          const it = state.prayers.find(x => x.id === Number(cb.dataset.prayer));
+          if (it) { it.answered = cb.checked; saveState(); render(); }
+        });
+        document.getElementById('addGrat').onclick = () => {
+          const v = document.getElementById('gratInput').value.trim();
+          if (!v) return;
+          state.gratitude.unshift(v);
+          saveState(); render();
+        };
+      } else if (tab === 'Academic Life') {
+        const status = Number(avg) >= Number(state.targetAvg) ? 'Objectif atteint' : 'En progression';
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-3xl">Academic Life</h2>
+              <span class="px-3 py-1 rounded-full bg-[#F6DCE4] text-[#1E1035] text-xs font-semibold">${avg} / 20 • ${status}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="subj" class="flex-1 min-w-[160px] rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Matière" />
+              <input id="score" type="number" step="0.25" min="0" max="20" class="w-24 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Note" />
+              <input id="coef" type="number" min="1" max="10" value="1" class="w-24 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Coef" />
+              <button id="addGrade" class="px-4 py-2 rounded-xl bg-[#FDE68A] text-[#1E1035] text-sm font-semibold">Ajouter</button>
+            </div>
+            <ul class="space-y-2">${state.grades.map(g => `
+              <li class="flex justify-between glass rounded-xl px-3 py-2 text-sm"><span>${g.subject} (coef ${g.coef})</span><b>${g.score}/20</b></li>
+            `).join('')}</ul>
+          </div>`;
+        document.getElementById('addGrade').onclick = () => {
+          const subject = document.getElementById('subj').value.trim();
+          const score = Number(document.getElementById('score').value);
+          const coef = Number(document.getElementById('coef').value) || 1;
+          if (!subject || Number.isNaN(score)) return;
+          state.grades.push({ id: Date.now(), subject, score, coef });
+          saveState(); render();
+        };
+      } else if (tab === 'Career') {
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Career & Projets</h2>
+            <div class="flex flex-wrap gap-2">
+              <input id="carTitle" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Objectif carrière, projet ou candidature..." />
+              <select id="carStatus" class="rounded-xl px-3 py-2 bg-[#1E1035] text-sm"><option>À lancer</option><option>En cours</option><option>Validé</option></select>
+              <button id="addCar" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Ajouter</button>
+            </div>
+            <ul class="space-y-2">${state.career.map(c => `
+              <li class="flex justify-between items-center glass rounded-xl px-3 py-2 text-sm"><span>${c.title}</span><span class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs">${c.status}</span></li>
+            `).join('')}</ul>
+          </div>`;
+        document.getElementById('addCar').onclick = () => {
+          const title = document.getElementById('carTitle').value.trim();
+          const status = document.getElementById('carStatus').value;
+          if (!title) return;
+          state.career.unshift({ id: Date.now(), title, status });
+          saveState(); render();
+        };
+      } else if (tab === 'Finances') {
+        const pct = Math.min(100, Math.max(0, Math.round((balance / (state.savingsGoal || 1)) * 100)));
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Finances (XOF)</h2>
+            <p class="text-sm">Entrées : <b>${fmtXOF(inc)}</b> • Sorties : <b>${fmtXOF(out)}</b> • Solde : <b>${fmtXOF(balance)}</b></p>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>Cap épargne : ${fmtXOF(state.savingsGoal)}</span><span>${pct}%</span></div>
+              <div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-[#F6DCE4] to-[#FDE68A]" style="width:${pct}%"></div></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="txLabel" class="flex-1 min-w-[150px] rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Libellé" />
+              <input id="txAmt" type="number" class="w-36 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Montant XOF" />
+              <select id="txType" class="rounded-xl px-3 py-2 bg-[#1E1035] text-sm"><option value="out">Dépense</option><option value="in">Revenu</option></select>
+              <button id="addTx" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Enregistrer</button>
+            </div>
+            <ul class="space-y-1.5 text-sm">${state.transactions.map(t => `
+              <li class="flex justify-between glass rounded-xl px-3 py-2"><span>${t.label}</span><span class="${t.type === 'in' ? 'text-[#FDE68A]' : 'text-[#F6DCE4]'}">${t.type === 'in' ? '+' : '-'}${fmtXOF(t.amount)}</span></li>
+            `).join('')}</ul>
           </div>`;
         document.getElementById('addTx').onclick = () => {
           const label = document.getElementById('txLabel').value.trim();
-          const amount = Number(document.getElementById('txAmount').value);
+          const amount = Number(document.getElementById('txAmt').value);
           const type = document.getElementById('txType').value;
           if (!label || !amount) return;
-          state.transactions.unshift({ label, amount, type });
+          state.transactions.unshift({ id: Date.now(), label, amount, type });
           saveState(); render();
+        };
+      } else if (tab === 'Body & Beauty') {
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Body & Beauty</h2>
+            <div class="space-y-2">${state.bodyChecklist.map(b => `
+              <label class="flex items-center gap-2 glass rounded-xl px-3 py-2 text-sm"><input type="checkbox" ${b.done ? 'checked' : ''} data-body="${b.id}"/><span class="${b.done ? 'line-through opacity-60' : ''}">${b.label}</span></label>
+            `).join('')}</div>
+            <textarea id="bodyNote" rows="3" class="w-full rounded-2xl p-3 bg-white/10 text-sm outline-none">${state.bodyNote}</textarea>
+            <button id="saveBody" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Sauvegarder</button>
+          </div>`;
+        view.querySelectorAll('[data-body]').forEach(cb => cb.onchange = () => {
+          const it = state.bodyChecklist.find(x => x.id === Number(cb.dataset.body));
+          if (it) { it.done = cb.checked; saveState(); render(); }
+        });
+        document.getElementById('saveBody').onclick = () => { state.bodyNote = document.getElementById('bodyNote').value; saveState(); };
+      } else if (tab === 'Relationships') {
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Relationships</h2>
+            <div class="flex flex-wrap gap-2">
+              <input id="relName" class="w-40 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Nom / Cercle" />
+              <input id="relNote" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Note ou attention..." />
+              <button id="addRel" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Ajouter</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">${state.relationships.map(r => `
+              <div class="glass rounded-2xl p-4"><p class="font-semibold text-[#FDE68A]">${r.name}</p><p class="text-sm text-white/85 mt-1">${r.note}</p></div>
+            `).join('')}</div>
+          </div>`;
+        document.getElementById('addRel').onclick = () => {
+          const name = document.getElementById('relName').value.trim();
+          const note = document.getElementById('relNote').value.trim();
+          if (!name || !note) return;
+          state.relationships.unshift({ id: Date.now(), name, note });
+          saveState(); render();
+        };
+      } else if (tab === 'Memories') {
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Memories</h2>
+            <div class="flex flex-wrap gap-2">
+              <input id="memYear" class="w-24 rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Année" value="2027" />
+              <input id="memTitle" class="flex-1 min-w-[160px] rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Titre du souvenir" />
+              <input id="memNote" class="flex-1 min-w-[180px] rounded-xl px-3 py-2 bg-white/10 text-sm" placeholder="Détail..." />
+              <button id="addMem" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Ajouter</button>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">${state.memories.map(m => `
+              <div class="glass rounded-2xl p-4"><p class="text-xs text-[#FDE68A]">${m.year}</p><p class="font-semibold text-base">${m.title}</p><p class="text-sm text-white/80 mt-1">${m.note}</p></div>
+            `).join('')}</div>
+          </div>`;
+        document.getElementById('addMem').onclick = () => {
+          const year = document.getElementById('memYear').value.trim() || '2027';
+          const title = document.getElementById('memTitle').value.trim();
+          const note = document.getElementById('memNote').value.trim();
+          if (!title) return;
+          state.memories.unshift({ id: Date.now(), year, title, note });
+          saveState(); render();
+        };
+      } else if (tab === 'Vision 2027–2031') {
+        view.innerHTML = `
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Vision 2027–2031</h2>
+            ${Object.entries(state.visionPillars).map(([period, text]) => `
+              <div class="glass rounded-2xl p-4 space-y-2">
+                <p class="text-xs uppercase tracking-widest text-[#FDE68A]">${period}</p>
+                <textarea data-vision="${period}" rows="2" class="w-full rounded-xl p-2.5 bg-white/10 text-sm outline-none">${text}</textarea>
+              </div>
+            `).join('')}
+            <button id="saveVision" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Enregistrer la vision</button>
+          </div>`;
+        document.getElementById('saveVision').onclick = () => {
+          view.querySelectorAll('[data-vision]').forEach(ta => {
+            state.visionPillars[ta.dataset.vision] = ta.value;
+          });
+          saveState(); spawnPetals(10);
         };
       } else {
         view.innerHTML = `
-          <div class="glass rounded-3xl p-6 space-y-3">
-            <h2 class="font-display text-3xl">${tab}</h2>
-            <p class="font-quote italic text-[#F6DCE4]">« Une journée à la fois. Une prière à la fois. Une réussite à la fois. »</p>
-            <textarea id="noteBox" rows="5" class="w-full rounded-2xl p-3 bg-white/10 text-sm outline-none">${state.vision2027}</textarea>
-            <button id="saveNote" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#221438] text-sm font-semibold">Sauvegarder</button>
+          <div class="glass rounded-3xl p-5 space-y-4">
+            <h2 class="font-display text-3xl">Settings</h2>
+            <label class="block text-sm">Prénom affiché
+              <input id="cfgName" class="mt-1 w-full rounded-xl px-3 py-2 bg-white/10 text-sm" value="${state.ownerName}" />
+            </label>
+            <label class="block text-sm">Affirmation quotidienne
+              <input id="cfgAff" class="mt-1 w-full rounded-xl px-3 py-2 bg-white/10 text-sm" value="${state.dailyAffirmation}" />
+            </label>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="block text-sm">Objectif moyenne (/20)
+                <input id="cfgAvg" type="number" step="0.5" class="mt-1 w-full rounded-xl px-3 py-2 bg-white/10 text-sm" value="${state.targetAvg}" />
+              </label>
+              <label class="block text-sm">Cap épargne (XOF)
+                <input id="cfgGoal" type="number" class="mt-1 w-full rounded-xl px-3 py-2 bg-white/10 text-sm" value="${state.savingsGoal}" />
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="saveCfg" class="px-4 py-2 rounded-xl bg-[#F6DCE4] text-[#1E1035] text-sm font-semibold">Sauvegarder</button>
+              <button id="resetCfg" class="px-4 py-2 rounded-xl glass text-sm text-[#F6DCE4]">Réinitialiser les démos</button>
+            </div>
           </div>`;
-        document.getElementById('saveNote').onclick = () => {
-          state.vision2027 = document.getElementById('noteBox').value;
-          saveState(); spawnPetals(10);
+        document.getElementById('saveCfg').onclick = () => {
+          state.ownerName = document.getElementById('cfgName').value.trim() || 'Manuella';
+          state.dailyAffirmation = document.getElementById('cfgAff').value.trim() || defaultData.dailyAffirmation;
+          state.targetAvg = Number(document.getElementById('cfgAvg').value) || 15;
+          state.savingsGoal = Number(document.getElementById('cfgGoal').value) || 500000;
+          saveState(); render();
+        };
+        document.getElementById('resetCfg').onclick = () => {
+          state = structuredClone(defaultData);
+          saveState(); render();
         };
       }
     }
 
     function enterApp() {
-      spawnPetals(24);
+      spawnPetals(20);
       document.getElementById('intro').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
       render();
@@ -227,19 +547,35 @@
 
     document.getElementById('openWorldBtn').onclick = enterApp;
     document.getElementById('skipIntroBtn').onclick = enterApp;
-    document.getElementById('soundToggle').onclick = () => { state.sound = !state.sound; saveState(); render(); };
-    document.getElementById('motionToggle').onclick = () => { state.reducedMotion = !state.reducedMotion; saveState(); render(); };
+    document.getElementById('soundToggle').onclick = () => {
+      state.sound = !state.sound;
+      toggleAmbientSound(state.sound);
+      saveState(); render();
+    };
+    document.getElementById('motionToggle').onclick = () => {
+      state.reducedMotion = !state.reducedMotion;
+      saveState(); render();
+    };
     document.getElementById('exportBtn').onclick = () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'becoming-her-backup.json';
+      a.download = 'becoming-her-2027-2031.json';
       a.click();
+    };
+    document.getElementById('importInput').onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const imported = JSON.parse(await f.text());
+        state = { ...defaultData, ...imported };
+        saveState(); render();
+      } catch {}
     };
 
     updateClock();
     setInterval(updateClock, 1000);
-    setInterval(() => spawnPetals(3), 4500);
+    setInterval(() => spawnPetals(3), 5000);
   </script>
 </body>
 </html>
