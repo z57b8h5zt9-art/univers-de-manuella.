@@ -1,337 +1,737 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Univers de Manuella • BECOMING HER</title>
-  <meta name="theme-color" content="#3B1D6E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Becoming Her" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg?v=8" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Lora:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-deep: #1D0F33;
-      --rose: #F6DCE4;
-      --lilac: #D8C3F0;
-      --gold: #FDE68A;
-    }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at 80% 10%, #7E3FA8 0%, #3A1C6B 48%, #1D0F33 100%);
-      color: #FDFBFE;
-      min-height: 100dvh;
-      overflow-x: hidden;
-    }
-    .font-display { font-family: 'Cormorant Garamond', serif; }
-    .font-quote { font-family: 'Lora', serif; }
-    .card {
-      background: rgba(253, 251, 254, 0.09);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(246, 220, 228, 0.22);
-    }
-    .card-dark {
-      background: rgba(29, 15, 51, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(253, 230, 138, 0.28);
-    }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .flower-spin { animation: spinSlow 45s linear infinite; }
-    .reduced-motion * { animation: none !important; transition: none !important; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Univers de Manuella • BECOMING HER 2027</title>
+    <meta name="theme-color" content="#3B1D6E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Becoming Her">
+    <link rel="apple-touch-icon" sizes="180x180" href="./8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg?v=11">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#251442',
+                        honey: {
+                            50: '#351C5E',
+                            100: '#F6DCE4',
+                            200: '#E9D5FF',
+                            300: '#D8C3F0',
+                            400: '#F5C2D7',
+                            500: '#E8A8C8',
+                            600: '#FDE68A',
+                            700: '#FBBF24',
+                        },
+                        charcoal: '#FDFBFE',
+                        muted: '#D8C3F0',
+                    },
+                    boxShadow: {
+                        soft: '0 12px 36px rgba(15, 7, 30, 0.35)',
+                        card: '0 8px 28px rgba(15, 7, 30, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1B0D30;
+            background-image:
+                radial-gradient(at 85% 5%, rgba(155, 89, 212, 0.42) 0px, transparent 52%),
+                radial-gradient(at 10% 18%, rgba(246, 220, 228, 0.18) 0px, transparent 48%),
+                radial-gradient(at 50% 100%, rgba(253, 230, 138, 0.12) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: #FDFBFE;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(253, 251, 254, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(246, 220, 228, 0.22);
+        }
+        .glass-modal {
+            background: rgba(34, 17, 62, 0.94);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(253, 230, 138, 0.32);
+        }
+        @keyframes bloom {
+            0% { transform: scale(0.85) rotate(-8deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(3deg); }
+        }
+        @keyframes floatPetal {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.78; }
+            100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+        }
+        .petal {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 20;
+            animation: floatPetal var(--dur, 11s) linear infinite;
+        }
+        .animate-bloom { animation: bloom 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-float { animation: floatSlow 6s ease-in-out infinite; }
+        .reduced-motion .petal, .reduced-motion .animate-float, .reduced-motion * {
+            animation: none !important;
+            transition: none !important;
+        }
+        .tab-panel { display: none; animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+        input[type="range"]::-webkit-slider-runnable-track { background: rgba(246, 220, 228, 0.25); height: 6px; border-radius: 9999px; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; margin-top: -5px;
+            background: linear-gradient(135deg, #F6DCE4, #FDE68A);
+            height: 16px; width: 16px; border-radius: 9999px; border: 2px solid #1B0D30;
+        }
+        .custom-checkbox:checked {
+            background-color: #FDE68A;
+            border-color: #FDE68A;
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%231B0D30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
+    </style>
 </head>
-<body>
-  <!-- ÉCRAN D'ENTRÉE FLORAL (style vidéo, palette BECOMING HER) -->
-  <section id="intro" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F6DCE4] via-[#B898EA] to-[#28124A]">
-    <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center mb-5">
-      <svg viewBox="0 0 240 240" class="w-full h-full flower-spin drop-shadow-2xl">
-        <defs>
-          <radialGradient id="petalGrad" cx="50%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#FFFBEB" />
-            <stop offset="55%" stop-color="#F6DCE4" />
-            <stop offset="100%" stop-color="#C084FC" />
-          </radialGradient>
-        </defs>
-        <g transform="translate(120,120)">
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" />
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" transform="rotate(60)" />
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" transform="rotate(120)" />
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" transform="rotate(180)" />
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" transform="rotate(240)" />
-          <ellipse cx="0" cy="-62" rx="28" ry="52" fill="url(#petalGrad)" opacity="0.92" transform="rotate(300)" />
-          <circle r="34" fill="#3B1D6E" stroke="#FDE68A" stroke-width="2.5" />
-        </g>
-      </svg>
-      <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4">
-        <span class="text-[10px] uppercase tracking-[0.28em] text-[#FDE68A]">2027–2031</span>
-        <span class="font-display text-2xl font-bold text-white leading-tight mt-1">Univers de<br/>Manuella</span>
-        <span class="text-[11px] text-[#F6DCE4] mt-1">BECOMING HER</span>
-      </div>
-    </div>
-    <p class="font-quote italic text-[#1D0F33] bg-white/75 backdrop-blur px-4 py-1.5 rounded-full text-xs mb-4">
-      « Là où tout ce que je suis en train de devenir prend forme »
-    </p>
-    <button id="enterBtn" class="px-10 py-3 rounded-full bg-[#1D0F33] text-[#FDE68A] font-semibold tracking-wider shadow-xl border border-[#FDE68A]/40 active:scale-95 transition">
-      Entrer
-    </button>
-  </section>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+    <div id="petals-layer"></div>
 
-  <!-- APPLICATION -->
-  <div id="app" class="hidden max-w-6xl mx-auto px-4 py-5 pb-24">
-    <header class="card rounded-3xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 mb-5 sticky top-3 z-30">
-      <div class="flex items-center gap-3">
-        <img src="./8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg?v=8" alt="Icône Becoming Her" class="w-9 h-9 rounded-xl object-cover border border-[#FDE68A]/50" />
-        <div>
-          <p class="text-sm font-semibold text-[#F6DCE4]">BECOMING HER</p>
-          <p id="clock" class="text-[11px] text-white/70">Africa/Abidjan</p>
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-all duration-700" style="background: radial-gradient(circle at 50% 25%, #F6DCE4 0%, #9E6CE0 45%, #1B0D30 100%);">
+        <div class="max-w-md w-full flex flex-col items-center text-center animate-bloom">
+            <div class="relative w-44 h-44 mb-6 flex items-center justify-center animate-float">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                    <defs>
+                        <radialGradient id="petalGrad" cx="50%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#FFFBEB"/>
+                            <stop offset="55%" stop-color="#F6DCE4"/>
+                            <stop offset="100%" stop-color="#C084FC" stop-opacity="0.92"/>
+                        </radialGradient>
+                        <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="100%" stop-color="#7E3FA8"/>
+                        </radialGradient>
+                    </defs>
+                    <g fill="url(#petalGrad)" stroke="#FDE68A" stroke-width="0.9" stroke-opacity="0.75">
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(0 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(72 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(144 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(216 100 100)"/>
+                        <ellipse cx="100" cy="52" rx="28" ry="42" transform="rotate(288 100 100)"/>
+                    </g>
+                    <circle cx="100" cy="100" r="22" fill="none" stroke="#FDE68A" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.8"/>
+                    <circle cx="100" cy="100" r="14" fill="url(#centerGrad)"/>
+                </svg>
+            </div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#FDE68A] font-semibold mb-2">BECOMING HER • 2027–2031</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-3 tracking-tight">Manuella</h1>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-sm font-medium text-[#F6DCE4] mb-8">
+                <span>Travail + Prière</span>
+                <span class="text-[#FDE68A]">•</span>
+                <span class="font-semibold text-[#FDE68A]">Abidjan • XOF</span>
+            </div>
+            <button onclick="enterApp()" class="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#F6DCE4] via-[#E9D5FF] to-[#FDE68A] text-[#1B0D30] font-semibold text-base shadow-xl transition-all duration-300 active:scale-95">
+                <span>Entrer</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </button>
         </div>
-      </div>
-      <nav id="tabs" class="flex gap-1.5 overflow-x-auto max-w-full"></nav>
-      <div class="flex items-center gap-1.5">
-        <button id="motionBtn" class="px-2.5 py-1.5 rounded-xl card text-[11px]">Anim ON</button>
-        <button id="exportBtn" class="px-2.5 py-1.5 rounded-xl bg-[#F6DCE4] text-[#1D0F33] text-[11px] font-semibold">JSON</button>
-      </div>
-    </header>
+    </div>
 
-    <main id="view" class="space-y-5"></main>
-  </div>
-
-  <script>
-    const TABS = ['Accueil', "Aujourd'hui", 'Objectifs', 'Liens', 'Vision board', 'Bilan'];
-    const KEY = 'becoming_her_sarah_layout_v1';
-
-    const defaultState = {
-      tab: 'Accueil',
-      name: 'Manuella',
-      reducedMotion: false,
-      energy: 78,
-      weeklyBars: [72, 65, 80, 68, 88, 92, 76],
-      heatmap: Array.from({ length: 56 }, (_, i) => (i % 7 === 0 ? 1 : (i * 7) % 4)),
-      tasks: [
-        { id: 1, title: 'Bloc révision & notes propres', cat: 'Études', done: true },
-        { id: 2, title: 'Prière & gratitude du matin', cat: 'Spirituel', done: true },
-        { id: 3, title: 'Vérifier budget XOF du jour', cat: 'Finances', done: false }
-      ],
-      habits: [
-        { id: 1, label: 'Méditation / Prière', sphere: 'Âme', done: true },
-        { id: 2, label: 'Hydratation & mouvement', sphere: 'Corps', done: true },
-        { id: 3, label: 'Lecture / Discipline', sphere: 'Esprit', done: false }
-      ],
-      goals: [
-        { id: 1, title: 'Moyenne académique cible', progress: 76, note: 'Objectif 15/20' },
-        { id: 2, title: 'Épargne personnelle (XOF)', progress: 54, note: 'Cap 500 000 FCFA' },
-        { id: 3, title: 'Routine corps & sommeil', progress: 82, note: 'Régularité 6j/7' }
-      ],
-      links: [
-        { title: 'GitHub Repository', url: 'https://github.com/z57b8h5zt9-art' },
-        { title: 'GitHub Pages Live', url: 'https://z57b8h5zt9-art.github.io/univers-de-manuella./' }
-      ],
-      visionCards: [
-        { tag: '30K+ FCFA / jour', title: 'Autonomie & discipline', subtitle: 'Gestion XOF & projets' },
-        { tag: 'Voyage', title: 'Horizons 2027–2031', subtitle: 'Abidjan & international' },
-        { tag: 'Études', title: 'Excellence académique', subtitle: 'Focus & régularité' },
-        { tag: 'Esprit', title: 'Paix & clarté', subtitle: 'Travail + Prière = Réussite' }
-      ]
-    };
-
-    let state = load();
-    function load() {
-      try { return { ...defaultState, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
-      catch { return structuredClone(defaultState); }
-    }
-    function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
-
-    function updateClock() {
-      const now = new Date();
-      const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Abidjan', hour: '2-digit', hour12: false }).format(now));
-      const sal = h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
-      const fmt = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', dateStyle: 'medium', timeStyle: 'short' }).format(now);
-      document.getElementById('clock').textContent = `${sal}, ${state.name} • ${fmt} (Abidjan)`;
-    }
-
-    function renderTabs() {
-      const el = document.getElementById('tabs');
-      el.innerHTML = TABS.map(t => `
-        <button data-t="${t}" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap ${
-          state.tab === t ? 'bg-[#FDE68A] text-[#1D0F33] font-semibold' : 'text-white/80 hover:bg-white/10'
-        }">${t}</button>
-      `).join('');
-      el.querySelectorAll('button').forEach(b => b.onclick = () => { state.tab = b.dataset.t; save(); render(); });
-    }
-
-    function render() {
-      document.body.classList.toggle('reduced-motion', state.reducedMotion);
-      document.getElementById('motionBtn').textContent = state.reducedMotion ? 'Anim OFF' : 'Anim ON';
-      updateClock();
-      renderTabs();
-
-      const view = document.getElementById('view');
-      const doneTasks = state.tasks.filter(t => t.done).length;
-      const pctTasks = Math.round((doneTasks / (state.tasks.length || 1)) * 100);
-      const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-
-      if (state.tab === 'Accueil') {
-        view.innerHTML = `
-          <section class="card rounded-3xl overflow-hidden">
-            <div class="p-6 sm:p-8 bg-gradient-to-r from-[#F6DCE4]/25 via-[#C084FC]/25 to-[#FDE68A]/20">
-              <p class="text-xs uppercase tracking-[0.25em] text-[#FDE68A]">Univers de ${state.name}</p>
-              <h1 class="font-display text-4xl sm:text-5xl font-bold mt-1">Bonjour ${state.name}</h1>
-              <p class="font-quote italic text-[#F6DCE4] mt-3 text-lg">« Mon plus beau projet, c’est moi — Travail + Prière = Réussite »</p>
-            </div>
-          </section>
-
-          <section class="grid lg:grid-cols-3 gap-4">
-            <div class="card rounded-3xl p-5 lg:col-span-2">
-              <div class="flex items-center justify-between mb-4">
-                <div><h2 class="font-display text-2xl">Réussite</h2><p class="text-xs text-white/70">Tâches de la semaine</p></div>
-                <span class="px-3 py-1 rounded-full bg-[#F6DCE4] text-[#1D0F33] text-xs font-bold">${doneTasks} / ${state.tasks.length} • ${pctTasks}%</span>
-              </div>
-              <div class="grid grid-cols-7 gap-2 items-end h-36 pt-4">
-                ${state.weeklyBars.map((v, i) => `
-                  <div class="flex flex-col items-center gap-1 h-full justify-end">
-                    <div class="w-full rounded-t-xl bg-gradient-to-t from-[#9333EA] to-[#F6DCE4]" style="height:${v}%"></div>
-                    <span class="text-[11px] text-white/75">${days[i]}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-            <div class="card rounded-3xl p-5 flex flex-col justify-between">
-              <div>
-                <h2 class="font-display text-2xl">Habitudes</h2>
-                <p class="text-xs text-white/70 mb-3">Équilibre Âme • Corps • Esprit</p>
-                <div class="space-y-2">
-                  ${state.habits.map(h => `
-                    <div class="flex items-center justify-between rounded-xl px-3 py-2 bg-white/10 text-xs">
-                      <span>${h.label}</span>
-                      <span class="text-[#FDE68A] font-semibold">${h.sphere}</span>
+    <!-- MAIN APP -->
+    <div id="main-app" class="flex-1 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 md:pb-12 opacity-0 transition-opacity duration-500">
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('accueil')">
+                    <img src="./8FC2FA58-C5A5-478B-B05C-FD9291BAA13E.jpeg?v=11" alt="Icône" class="w-10 h-10 rounded-full object-cover border border-[#FDE68A]/60 shadow-sm">
+                    <div>
+                        <h2 class="font-serif font-bold text-lg text-white leading-tight">Univers de Manuella</h2>
+                        <p class="text-xs text-[#F6DCE4] font-medium">BECOMING HER • Travail + Prière</p>
                     </div>
-                  `).join('')}
                 </div>
-              </div>
-              <p class="text-xs text-[#F6DCE4] mt-4">Énergie actuelle : <b>${state.energy}%</b></p>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleAudio()" id="audio-btn-m" class="md:hidden px-2.5 py-1 rounded-full glass-panel text-[11px] text-[#FDE68A]">Son OFF</button>
+                    <button onclick="exportBackup()" class="md:hidden px-2.5 py-1 rounded-full bg-[#F6DCE4] text-[#1B0D30] text-[11px] font-semibold">JSON</button>
+                </div>
             </div>
-          </section>
 
-          <section class="card rounded-3xl p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="font-display text-2xl">2027–2031 Life Balance</h2>
-              <span class="text-xs text-[#FDE68A]">Constance quotidienne</span>
+            <nav class="hidden md:flex items-center gap-1 glass-panel p-1.5 rounded-full shadow-card">
+                <button data-tab="accueil" class="nav-btn active px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-[#1B0D30] bg-[#FDE68A]">
+                    <i data-lucide="home" class="w-4 h-4"></i> Accueil
+                </button>
+                <button data-tab="aujourdhui" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-white">
+                    <i data-lucide="sun" class="w-4 h-4"></i> Aujourd'hui
+                </button>
+                <button data-tab="objectifs" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-white">
+                    <i data-lucide="target" class="w-4 h-4"></i> Objectifs
+                </button>
+                <button data-tab="listes" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-white">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i> Listes
+                </button>
+                <button data-tab="vision" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-white">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Vision board
+                </button>
+                <button data-tab="bilan" class="nav-btn px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 text-muted hover:text-white">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Bilan
+                </button>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-2">
+                <button onclick="toggleAudio()" id="audio-btn-d" class="px-3 py-2 rounded-full glass-panel text-xs text-[#FDE68A]">Ambiance : OFF</button>
+                <button onclick="toggleMotion()" id="motion-btn-d" class="px-3 py-2 rounded-full glass-panel text-xs text-[#F6DCE4]">Anim : ON</button>
+                <button onclick="exportBackup()" class="px-3 py-2 rounded-full bg-[#F6DCE4] text-[#1B0D30] text-xs font-semibold">Export JSON</button>
+                <label class="px-3 py-2 rounded-full glass-panel text-xs text-white cursor-pointer">
+                    Import <input type="file" accept="application/json" onchange="importBackup(event)" class="hidden">
+                </label>
             </div>
-            <div class="grid grid-cols-14 gap-1.5" style="grid-template-columns: repeat(14, minmax(0, 1fr));">
-              ${state.heatmap.map(lvl => {
-                const bg = lvl === 0 ? 'bg-white/10' : lvl === 1 ? 'bg-[#D8C3F0]/50' : lvl === 2 ? 'bg-[#F6DCE4]/80' : 'bg-[#FDE68A]';
-                return `<div class="aspect-square rounded-sm ${bg}"></div>`;
-              }).join('')}
+        </header>
+
+        <main class="flex-1">
+            <!-- 1. ACCUEIL -->
+            <section id="tab-accueil" class="tab-panel active space-y-6">
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-soft relative overflow-hidden">
+                    <div class="absolute right-0 top-0 w-52 h-52 bg-[#F6DCE4]/15 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <p id="current-date" class="text-xs font-semibold uppercase tracking-wider text-[#FDE68A] mb-1.5">Africa/Abidjan</p>
+                            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-2">Bonjour Manuella</h1>
+                            <p class="text-sm sm:text-base text-[#F6DCE4] italic max-w-xl">« Avec la prière pour ancrage et le travail pour élan, 2027–2031 sera ton année d'épanouissement. »</p>
+                        </div>
+                        <button onclick="switchTab('aujourdhui')" class="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F6DCE4] to-[#FDE68A] text-[#1B0D30] text-sm font-semibold shadow-sm transition-all active:scale-95">
+                            <span>Ouvrir ma journée</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-xl font-semibold text-white mb-3.5">2027 en chiffres</h3>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="glass-panel rounded-2xl p-4 sm:p-5 shadow-card">
+                            <div class="flex items-center justify-between mb-2"><span class="text-xs text-muted">Tâches complétées</span><i data-lucide="check-circle-2" class="w-4 h-4 text-[#FDE68A]"></i></div>
+                            <p id="kpi-tasks" class="font-serif text-2xl sm:text-3xl font-bold text-white">0</p>
+                            <p class="text-xs text-muted mt-1">Aujourd'hui</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 sm:p-5 shadow-card">
+                            <div class="flex items-center justify-between mb-2"><span class="text-xs text-muted">Objectifs 2027</span><i data-lucide="target" class="w-4 h-4 text-[#F6DCE4]"></i></div>
+                            <p id="kpi-goals" class="font-serif text-2xl sm:text-3xl font-bold text-white">0%</p>
+                            <p class="text-xs text-muted mt-1">Progression globale</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 sm:p-5 shadow-card">
+                            <div class="flex items-center justify-between mb-2"><span class="text-xs text-muted">Série d'habitudes</span><i data-lucide="flame" class="w-4 h-4 text-[#FDE68A]"></i></div>
+                            <p id="kpi-streak" class="font-serif text-2xl sm:text-3xl font-bold text-white">7 j</p>
+                            <p class="text-xs text-muted mt-1">Constance active</p>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 sm:p-5 shadow-card">
+                            <div class="flex items-center justify-between mb-2"><span class="text-xs text-muted">Équilibre de vie</span><i data-lucide="heart-handshake" class="w-4 h-4 text-[#F6DCE4]"></i></div>
+                            <p id="kpi-balance" class="font-serif text-2xl sm:text-3xl font-bold text-white">7.8<span class="text-sm font-sans text-muted font-normal">/10</span></p>
+                            <p class="text-xs text-muted mt-1">Score moyen</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-lg font-semibold text-white">Priorités du jour</h3>
+                            <button onclick="switchTab('aujourdhui')" class="text-xs font-semibold text-[#FDE68A]">Tout voir →</button>
+                        </div>
+                        <div id="home-priorities-list" class="space-y-2.5 flex-1"></div>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-lg font-semibold text-white">Avancement de la semaine</h3>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-[#FDE68A] border border-[#FDE68A]/30">XOF & Focus</span>
+                        </div>
+                        <div id="home-weekly-chart" class="w-full h-44 flex items-end justify-between gap-2 pt-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. AUJOURD'HUI -->
+            <section id="tab-aujourdhui" class="tab-panel space-y-6">
+                <div>
+                    <h1 class="font-serif text-3xl font-bold text-white">Aujourd'hui</h1>
+                    <p class="text-sm text-muted">Concentre-toi sur l'essentiel avec paix et discipline.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                            <h3 class="font-serif text-lg font-semibold text-white mb-4 flex items-center gap-2"><i data-lucide="sun" class="w-5 h-5 text-[#FDE68A]"></i> Ma Routine</h3>
+                            <div id="routine-container" class="space-y-4"></div>
+                        </div>
+                        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <h3 class="font-serif text-lg font-semibold text-white flex items-center gap-2"><i data-lucide="check-square" class="w-5 h-5 text-[#F6DCE4]"></i> Mes tâches du jour</h3>
+                                <div class="flex items-center gap-1 bg-black/25 p-1 rounded-full border border-white/15">
+                                    <button onclick="setTaskFilter('all')" id="filter-all" class="task-filter px-3 py-1 rounded-full text-xs font-medium bg-[#F6DCE4] text-[#1B0D30]">Toutes</button>
+                                    <button onclick="setTaskFilter('active')" id="filter-active" class="task-filter px-3 py-1 rounded-full text-xs font-medium text-muted">En cours</button>
+                                    <button onclick="setTaskFilter('done')" id="filter-done" class="task-filter px-3 py-1 rounded-full text-xs font-medium text-muted">Terminées</button>
+                                </div>
+                            </div>
+                            <form onsubmit="addTask(event)" class="flex items-center gap-2 mb-4">
+                                <input id="new-task-input" type="text" placeholder="Ajouter une nouvelle tâche..." class="flex-1 h-11 px-4 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FDE68A]">
+                                <button type="submit" class="h-11 px-4 sm:px-5 rounded-xl bg-[#FDE68A] text-[#1B0D30] text-sm font-semibold inline-flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i><span>Ajouter</span></button>
+                            </form>
+                            <div id="tasks-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-serif text-lg font-semibold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-5 h-5 text-[#FDE68A]"></i> Habitudes du jour</h3>
+                                <span id="habits-counter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 text-[#FDE68A]">0/5</span>
+                            </div>
+                            <div id="habits-list" class="space-y-2.5"></div>
+                        </div>
+                        <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                            <h3 class="font-serif text-lg font-semibold text-white mb-2 flex items-center gap-2"><i data-lucide="heart" class="w-5 h-5 text-[#F6DCE4]"></i> Prière & Gratitude</h3>
+                            <textarea id="gratitude-note" oninput="saveGratitude()" rows="5" placeholder="Seigneur, merci pour..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#FDE68A] resize-none leading-relaxed"></textarea>
+                            <p id="gratitude-saved" class="text-[11px] text-[#FDE68A] font-medium mt-2 text-right opacity-0 transition-opacity">Sauvegardé automatiquement ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. OBJECTIFS -->
+            <section id="tab-objectifs" class="tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div><h1 class="font-serif text-3xl font-bold text-white">Mes objectifs 2027</h1><p class="text-sm text-muted">Ajuste ta progression en XOF, études, spiritualité et sport.</p></div>
+                    <button onclick="openGoalModal()" class="self-start sm:self-auto h-11 px-5 rounded-xl bg-[#F6DCE4] text-[#1B0D30] text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i><span>Ajouter un objectif</span></button>
+                </div>
+                <div id="goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+            </section>
+
+            <!-- 4. LISTES -->
+            <section id="tab-listes" class="tab-panel space-y-6">
+                <div><h1 class="font-serif text-3xl font-bold text-white">Mes Listes</h1><p class="text-sm text-muted">Lectures, voyages, gratitudes et courses.</p></div>
+                <div id="lists-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+            </section>
+
+            <!-- 5. VISION BOARD -->
+            <section id="tab-vision" class="tab-panel space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div><h1 class="font-serif text-3xl font-bold text-white">Vision board 2027–2031</h1><p class="text-sm text-muted">Visualise la femme que tu es en train de devenir.</p></div>
+                    <button onclick="openVisionModal()" class="self-start sm:self-auto h-11 px-5 rounded-xl bg-[#FDE68A] text-[#1B0D30] text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i><span>Ajouter un rêve</span></button>
+                </div>
+                <div id="vision-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            </section>
+
+            <!-- 6. BILAN -->
+            <section id="tab-bilan" class="tab-panel space-y-6">
+                <div><h1 class="font-serif text-3xl font-bold text-white">Bilan 2027</h1><p class="text-sm text-muted">Prends du recul sur tes progrès et ton équilibre de vie.</p></div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-white mb-1">Tâches accomplies cette semaine</h3>
+                        <p class="text-xs text-muted mb-5">Aperçu quotidien de ta constance</p>
+                        <div id="bilan-weekly-chart" class="w-full h-52 flex items-end justify-between gap-2.5 pt-6"></div>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <div><h3 class="font-serif text-lg font-semibold text-white">Life Balance 2027</h3><p class="text-xs text-muted">Ajuste tes scores (0 à 10)</p></div>
+                            <span id="bilan-avg-badge" class="px-3 py-1 rounded-full bg-[#F6DCE4] text-[#1B0D30] font-bold text-sm">7.8/10</span>
+                        </div>
+                        <div id="life-balance-container" class="space-y-4"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-white mb-2 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-[#FDE68A]"></i> Ce dont je suis fière</h3>
+                        <textarea id="reflection-proud" oninput="saveReflections()" rows="4" class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none resize-none"></textarea>
+                    </div>
+                    <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card">
+                        <h3 class="font-serif text-lg font-semibold text-white mb-2 flex items-center gap-2"><i data-lucide="compass" class="w-5 h-5 text-[#F6DCE4]"></i> À améliorer pour la suite</h3>
+                        <textarea id="reflection-improve" oninput="saveReflections()" rows="4" class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-modal border-t border-white/15 px-2 pt-2 pb-4">
+        <div class="flex items-center justify-around">
+            <button data-tab="accueil" class="mobile-nav-btn active flex flex-col items-center gap-1 p-2 rounded-xl text-[#FDE68A]"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Accueil</span></button>
+            <button data-tab="aujourdhui" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted"><i data-lucide="sun" class="w-5 h-5"></i><span class="text-[10px]">Aujourd'hui</span></button>
+            <button data-tab="objectifs" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted"><i data-lucide="target" class="w-5 h-5"></i><span class="text-[10px]">Objectifs</span></button>
+            <button data-tab="listes" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted"><i data-lucide="list-checks" class="w-5 h-5"></i><span class="text-[10px]">Listes</span></button>
+            <button data-tab="vision" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px]">Vision</span></button>
+            <button data-tab="bilan" class="mobile-nav-btn flex flex-col items-center gap-1 p-2 rounded-xl text-muted"><i data-lucide="bar-chart-3" class="w-5 h-5"></i><span class="text-[10px]">Bilan</span></button>
+        </div>
+    </nav>
+
+    <!-- MODALS -->
+    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-modal rounded-3xl p-6 max-w-md w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-bold text-white">Nouvel objectif 2027</h3>
+                <button onclick="closeModal('goal-modal')" class="p-1.5 rounded-full text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-          </section>`;
-      } else if (state.tab === "Aujourd'hui") {
-        view.innerHTML = `
-          <div class="grid md:grid-cols-2 gap-4">
-            <section class="card rounded-3xl p-5 space-y-3">
-              <h2 class="font-display text-2xl">Ma journée</h2>
-              <div class="flex gap-2">
-                <input id="newTask" class="flex-1 rounded-xl px-3 py-2 bg-white/10 text-sm outline-none" placeholder="Nouvelle tâche..." />
-                <button id="addTask" class="px-4 py-2 rounded-xl bg-[#FDE68A] text-[#1D0F33] text-sm font-semibold">Ajouter</button>
-              </div>
-              <ul class="space-y-2">
-                ${state.tasks.map(t => `
-                  <li class="flex items-center justify-between rounded-xl px-3 py-2 bg-white/10 text-sm">
-                    <label class="flex items-center gap-2">
-                      <input type="checkbox" ${t.done ? 'checked' : ''} data-task="${t.id}" />
-                      <span class="${t.done ? 'line-through opacity-60' : ''}">${t.title}</span>
-                    </label>
-                    <span class="text-[11px] text-[#F6DCE4]">${t.cat}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </section>
-            <section class="card rounded-3xl p-5 space-y-4">
-              <h2 class="font-display text-2xl">Mes habitudes & énergie</h2>
-              <div class="space-y-2">
-                ${state.habits.map(h => `
-                  <label class="flex items-center gap-2 rounded-xl px-3 py-2 bg-white/10 text-sm">
-                    <input type="checkbox" ${h.done ? 'checked' : ''} data-hab="${h.id}" />
-                    <span>${h.label} (${h.sphere})</span>
-                  </label>
-                `).join('')}
-              </div>
-              <div>
-                <label class="text-xs text-[#FDE68A]">Mon énergie : ${state.energy}%</label>
-                <input id="energyRange" type="range" min="0" max="100" value="${state.energy}" class="w-full mt-2 accent-[#FDE68A]" />
-              </div>
-            </section>
-          </div>`;
-        document.getElementById('addTask').onclick = () => {
-          const v = document.getElementById('newTask').value.trim();
-          if (!v) return;
-          state.tasks.unshift({ id: Date.now(), title: v, cat: 'Focus', done: false });
-          save(); render();
+            <form onsubmit="addGoal(event)" class="space-y-4">
+                <input id="goal-title" type="text" required placeholder="Ex: Épargner 500 000 FCFA" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white">
+                <select id="goal-category" class="w-full h-11 px-3.5 rounded-xl bg-[#251442] border border-white/20 text-sm text-white">
+                    <option value="Carrière & Finances (XOF)">Carrière & Finances (XOF)</option>
+                    <option value="Spiritualité & Paix">Spiritualité & Paix</option>
+                    <option value="Santé & Sport">Santé & Sport</option>
+                    <option value="Études & Voyages">Études & Voyages</option>
+                </select>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2.5 rounded-xl text-sm text-muted">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#FDE68A] text-[#1B0D30]">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="vision-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-modal rounded-3xl p-6 max-w-md w-full shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-xl font-bold text-white">Ajouter un rêve 2027–2031</h3>
+                <button onclick="closeModal('vision-modal')" class="p-1.5 rounded-full text-muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="addVision(event)" class="space-y-4">
+                <input id="vision-title" type="text" required placeholder="Ex: Indépendance financière" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white">
+                <input id="vision-affirmation" type="text" required placeholder="Ex: J'attire l'abondance avec sérénité." class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white">
+                <input id="vision-emoji" type="text" maxlength="2" value="✨" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('vision-modal')" class="px-4 py-2.5 rounded-xl text-sm text-muted">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#F6DCE4] text-[#1B0D30]">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'univers_manuella_becoming_her_v2';
+        const defaultData = {
+            reducedMotion: false,
+            routine: [
+                { id: 'r1', period: 'Matin • Travail + Prière', text: 'Temps de prière et silence', done: true },
+                { id: 'r2', period: 'Matin • Travail + Prière', text: 'Définir mes 3 priorités du jour', done: false },
+                { id: 'r3', period: 'Journée', text: 'Session de travail concentré (Deep Work)', done: false },
+                { id: 'r4', period: 'Soir', text: 'Bilan de gratitude & repos sans écran', done: false }
+            ],
+            habits: [
+                { id: 'h1', name: 'Prière / Méditation', done: true },
+                { id: 'h2', name: 'Lecture 20 min', done: true },
+                { id: 'h3', name: 'Sport / Marche', done: false },
+                { id: 'h4', name: 'Hydratation (1.5L)', done: false },
+                { id: 'h5', name: 'Anglais (15 min)', done: false }
+            ],
+            tasks: [
+                { id: 't1', text: 'Finaliser mon plan d’objectifs 2027', done: true },
+                { id: 't2', text: 'Vérifier mon budget en FCFA (XOF)', done: false },
+                { id: 't3', text: 'Préparer mes notes de cours', done: false }
+            ],
+            gratitude: 'Seigneur, merci pour la santé, la paix intérieure et toutes les portes ouvertes pour 2027–2031.',
+            goals: [
+                { id: 'g1', category: 'Carrière & Finances (XOF)', title: 'Cap épargne 500 000 FCFA', progress: 35 },
+                { id: 'g2', category: 'Spiritualité & Paix', title: 'Constance dans ma prière quotidienne', progress: 70 },
+                { id: 'g3', category: 'Santé & Sport', title: '3 séances de sport par semaine', progress: 50 },
+                { id: 'g4', category: 'Études & Voyages', title: 'Objectif moyenne 15/20 & anglais', progress: 60 }
+            ],
+            lists: [
+                { id: 'l1', title: 'Livres à lire', icon: 'book-open', items: [{ id: 'li1', text: 'Atomic Habits', done: true }] },
+                { id: 'l2', title: 'Idées de voyages', icon: 'plane', items: [{ id: 'li2', text: 'Zanzibar', done: false }] },
+                { id: 'l3', title: 'Gratitudes', icon: 'heart', items: [{ id: 'li3', text: 'Ma famille', done: true }] },
+                { id: 'l4', title: 'Courses & À faire', icon: 'shopping-bag', items: [{ id: 'li4', text: 'Carnet 2027', done: false }] }
+            ],
+            vision: [
+                { id: 'v1', emoji: '👑', title: '500K XOF Cap', affirmation: 'Je gère mes finances avec sagesse et grâce.', bg: 'from-[#F6DCE4]/25 to-[#C084FC]/20' },
+                { id: 'v2', emoji: '✈️', title: 'Voyage', affirmation: 'Je découvre le monde avec gratitude.', bg: 'from-[#FDE68A]/20 to-[#9333EA]/20' },
+                { id: 'v3', emoji: '🎓', title: 'Excellence', affirmation: 'Discipline + prière = résultats durables.', bg: 'from-[#E9D5FF]/25 to-[#3B1D6E]/40' }
+            ],
+            lifeBalance: [
+                { id: 'lb1', label: 'Spiritualité', score: 8.5 },
+                { id: 'lb2', label: 'Travail', score: 7.5 },
+                { id: 'lb3', label: 'Santé', score: 7.0 },
+                { id: 'lb4', label: 'Finances', score: 7.5 },
+                { id: 'lb5', label: 'Relations', score: 8.5 },
+                { id: 'lb6', label: 'Plaisir', score: 7.8 }
+            ],
+            weeklyTasks: [
+                { day: 'Lun', pct: 80 }, { day: 'Mar', pct: 95 }, { day: 'Mer', pct: 65 },
+                { day: 'Jeu', pct: 85 }, { day: 'Ven', pct: 55 }, { day: 'Sam', pct: 70 }, { day: 'Dim', pct: 40 }
+            ],
+            reflectionProud: 'Avoir structuré mon univers autour de la prière et de mes vraies priorités.',
+            reflectionImprove: 'Garder mon rythme de sommeil et couper l’écran plus tôt.'
         };
-        view.querySelectorAll('[data-task]').forEach(cb => cb.onchange = () => {
-          const it = state.tasks.find(x => x.id === Number(cb.dataset.task));
-          if (it) { it.done = cb.checked; save(); render(); }
-        });
-        view.querySelectorAll('[data-hab]').forEach(cb => cb.onchange = () => {
-          const it = state.habits.find(x => x.id === Number(cb.dataset.hab));
-          if (it) { it.done = cb.checked; save(); render(); }
-        });
-        document.getElementById('energyRange').oninput = (e) => { state.energy = Number(e.target.value); save(); render(); };
-      } else if (state.tab === 'Objectifs') {
-        view.innerHTML = `
-          <section class="card rounded-3xl p-5 space-y-4">
-            <h2 class="font-display text-3xl">Objectifs</h2>
-            ${state.goals.map(g => `
-              <div class="rounded-2xl p-4 bg-white/10 space-y-2">
-                <div class="flex justify-between text-sm"><b>${g.title}</b><span class="text-[#FDE68A]">${g.progress}% • ${g.note}</span></div>
-                <div class="h-2.5 rounded-full bg-black/30 overflow-hidden"><div class="h-full bg-gradient-to-r from-[#F6DCE4] to-[#FDE68A]" style="width:${g.progress}%"></div></div>
-              </div>
-            `).join('')}
-          </section>`;
-      } else if (state.tab === 'Liens') {
-        view.innerHTML = `
-          <section class="card rounded-3xl p-5 space-y-3">
-            <h2 class="font-display text-3xl">Liens rapides</h2>
-            ${state.links.map(l => `<a href="${l.url}" target="_blank" class="block rounded-2xl p-4 bg-white/10 hover:bg-white/15 text-sm text-[#F6DCE4] underline">${l.title}</a>`).join('')}
-          </section>`;
-      } else if (state.tab === 'Vision board') {
-        view.innerHTML = `
-          <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            ${state.visionCards.map(c => `
-              <div class="card rounded-3xl p-5 flex flex-col justify-between min-h-[190px] bg-gradient-to-br from-[#F6DCE4]/15 to-[#C084FC]/20">
-                <span class="text-[11px] uppercase tracking-widest text-[#FDE68A]">${c.tag}</span>
-                <div><h3 class="font-display text-2xl">${c.title}</h3><p class="text-xs text-white/80 mt-1">${c.subtitle}</p></div>
-              </div>
-            `).join('')}
-          </section>`;
-      } else {
-        view.innerHTML = `
-          <section class="grid sm:grid-cols-3 gap-4">
-            <div class="card rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Tâches validées</p><p class="text-3xl font-bold mt-1">${doneTasks}</p></div>
-            <div class="card rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Énergie moyenne</p><p class="text-3xl font-bold mt-1">${state.energy}%</p></div>
-            <div class="card rounded-3xl p-5"><p class="text-xs text-[#F6DCE4]">Fuseau</p><p class="text-xl font-bold mt-2">Africa/Abidjan</p></div>
-          </section>`;
-      }
-    }
 
-    document.getElementById('enterBtn').onclick = () => {
-      document.getElementById('intro').classList.add('hidden');
-      document.getElementById('app').classList.remove('hidden');
-      render();
-    };
-    document.getElementById('motionBtn').onclick = () => { state.reducedMotion = !state.reducedMotion; save(); render(); };
-    document.getElementById('exportBtn').onclick = () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = 'becoming-her-backup.json';
-      a.click();
-    };
-    updateClock();
-    setInterval(updateClock, 30000);
-  </script>
+        let appData = loadData();
+        let currentTaskFilter = 'all';
+        let audioCtx = null, oscA = null, oscB = null, audioOn = false;
+
+        function loadData() {
+            try { return { ...structuredClone(defaultData), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
+            catch { return structuredClone(defaultData); }
+        }
+        function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); updateKPIs(); }
+
+        function spawnPetals(count = 12) {
+            if (appData.reducedMotion) return;
+            const layer = document.getElementById('petals-layer');
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'petal text-base';
+                el.textContent = i % 3 === 0 ? '✦' : '❀';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.color = i % 2 === 0 ? '#F6DCE4' : '#FDE68A';
+                el.style.setProperty('--dur', (9 + Math.random() * 6) + 's');
+                layer.appendChild(el);
+                setTimeout(() => el.remove(), 15000);
+            }
+        }
+
+        function toggleAudio() {
+            audioOn = !audioOn;
+            const label = `Ambiance : ${audioOn ? 'ON' : 'OFF'}`;
+            const labelM = `Son ${audioOn ? 'ON' : 'OFF'}`;
+            document.getElementById('audio-btn-d').textContent = label;
+            document.getElementById('audio-btn-m').textContent = labelM;
+            if (audioOn) {
+                try {
+                    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                    const gain = audioCtx.createGain(); gain.gain.value = 0.02;
+                    oscA = audioCtx.createOscillator(); oscB = audioCtx.createOscillator();
+                    oscA.frequency.value = 220; oscB.frequency.value = 329.63;
+                    oscA.connect(gain); oscB.connect(gain); gain.connect(audioCtx.destination);
+                    oscA.start(); oscB.start();
+                } catch {}
+            } else { try { oscA?.stop(); oscB?.stop(); } catch {} }
+        }
+
+        function toggleMotion() {
+            appData.reducedMotion = !appData.reducedMotion;
+            document.body.classList.toggle('reduced-motion', appData.reducedMotion);
+            document.getElementById('motion-btn-d').textContent = `Anim : ${appData.reducedMotion ? 'OFF' : 'ON'}`;
+            saveData();
+        }
+
+        function exportBackup() {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' }));
+            a.download = 'becoming-her-2027.json';
+            a.click();
+        }
+
+        async function importBackup(e) {
+            const f = e.target.files?.[0]; if (!f) return;
+            try { appData = { ...structuredClone(defaultData), ...JSON.parse(await f.text()) }; saveData(); renderAll(); } catch {}
+        }
+
+        function enterApp() {
+            spawnPetals(18);
+            const splash = document.getElementById('splash-screen');
+            const main = document.getElementById('main-app');
+            splash.style.opacity = '0'; splash.style.pointerEvents = 'none';
+            setTimeout(() => { splash.style.display = 'none'; main.style.opacity = '1'; lucide.createIcons(); }, 450);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`)?.classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('bg-[#FDE68A]', active);
+                btn.classList.toggle('text-[#1B0D30]', active);
+                btn.classList.toggle('text-muted', !active);
+            });
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('text-[#FDE68A]', active);
+                btn.classList.toggle('text-muted', !active);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+        function setFormattedDate() {
+            const d = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+            document.getElementById('current-date').textContent = `${d.charAt(0).toUpperCase() + d.slice(1)} • Africa/Abidjan`;
+        }
+
+        function updateKPIs() {
+            document.getElementById('kpi-tasks').textContent = appData.tasks.filter(t => t.done).length;
+            const avgGoal = appData.goals.length ? Math.round(appData.goals.reduce((a, g) => a + g.progress, 0) / appData.goals.length) : 0;
+            document.getElementById('kpi-goals').textContent = `${avgGoal}%`;
+            document.getElementById('habits-counter').textContent = `${appData.habits.filter(h => h.done).length}/${appData.habits.length}`;
+            const avgBal = appData.lifeBalance.length ? (appData.lifeBalance.reduce((a, l) => a + Number(l.score), 0) / appData.lifeBalance.length).toFixed(1) : '0.0';
+            document.getElementById('kpi-balance').innerHTML = `${avgBal}<span class="text-sm font-sans text-muted font-normal">/10</span>`;
+            document.getElementById('bilan-avg-badge').textContent = `${avgBal}/10`;
+        }
+
+        function renderHomePriorities() {
+            document.getElementById('home-priorities-list').innerHTML = appData.tasks.slice(0, 3).map(t => `
+                <label class="flex items-center gap-3 p-3 rounded-2xl bg-white/10 border border-white/15 cursor-pointer">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-[#F6DCE4] bg-white/10 shrink-0">
+                    <span class="text-sm ${t.done ? 'line-through text-muted' : 'text-white'}">${t.text}</span>
+                </label>`).join('');
+        }
+
+        function renderWeeklyCharts() {
+            const html = appData.weeklyTasks.map(i => `
+                <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+                    <span class="text-[11px] font-semibold text-[#FDE68A]">${i.pct}%</span>
+                    <div class="w-full max-w-[34px] bg-white/10 rounded-t-xl overflow-hidden flex items-end h-full">
+                        <div class="w-full bg-gradient-to-t from-[#9333EA] via-[#F6DCE4] to-[#FDE68A] rounded-t-xl" style="height:${i.pct}%"></div>
+                    </div>
+                    <span class="text-xs text-muted">${i.day}</span>
+                </div>`).join('');
+            document.getElementById('home-weekly-chart').innerHTML = html;
+            document.getElementById('bilan-weekly-chart').innerHTML = html;
+        }
+
+        function renderRoutine() {
+            const periods = [...new Set(appData.routine.map(r => r.period))];
+            document.getElementById('routine-container').innerHTML = periods.map(p => `
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#FDE68A] mb-2">${p}</p>
+                    <div class="space-y-2">${appData.routine.filter(r => r.period === p).map(it => `
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/15 cursor-pointer">
+                            <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleRoutine('${it.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-[#F6DCE4] bg-white/10 shrink-0">
+                            <span class="text-sm ${it.done ? 'line-through text-muted' : 'text-white'}">${it.text}</span>
+                        </label>`).join('')}</div>
+                </div>`).join('');
+        }
+        function toggleRoutine(id) { const it = appData.routine.find(r => r.id === id); if (it) { it.done = !it.done; saveData(); renderRoutine(); } }
+
+        function renderHabits() {
+            document.getElementById('habits-list').innerHTML = appData.habits.map(h => `
+                <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/10 border border-white/15 cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${h.done ? 'checked' : ''} onchange="toggleHabit('${h.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-[#F6DCE4] bg-white/10 shrink-0">
+                        <span class="text-sm ${h.done ? 'line-through text-muted' : 'text-white'}">${h.name}</span>
+                    </div>
+                    ${h.done ? '<span class="text-[11px] font-semibold text-[#FDE68A]">Fait</span>' : ''}
+                </label>`).join('');
+        }
+        function toggleHabit(id) { const h = appData.habits.find(x => x.id === id); if (h) { h.done = !h.done; saveData(); renderHabits(); } }
+
+        function setTaskFilter(f) {
+            currentTaskFilter = f;
+            document.querySelectorAll('.task-filter').forEach(b => { b.classList.remove('bg-[#F6DCE4]', 'text-[#1B0D30]'); b.classList.add('text-muted'); });
+            document.getElementById(`filter-${f}`).classList.add('bg-[#F6DCE4]', 'text-[#1B0D30]');
+            renderTasks();
+        }
+        function renderTasks() {
+            const list = currentTaskFilter === 'active' ? appData.tasks.filter(t => !t.done) : currentTaskFilter === 'done' ? appData.tasks.filter(t => t.done) : appData.tasks;
+            document.getElementById('tasks-list').innerHTML = list.map(t => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/15">
+                    <label class="flex items-center gap-3 flex-1 cursor-pointer">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="custom-checkbox appearance-none w-5 h-5 rounded-md border-2 border-[#F6DCE4] bg-white/10 shrink-0">
+                        <span class="text-sm ${t.done ? 'line-through text-muted' : 'text-white'}">${t.text}</span>
+                    </label>
+                    <button onclick="deleteTask('${t.id}')" class="p-1.5 text-muted hover:text-[#F6DCE4]"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+        function addTask(e) { e.preventDefault(); const el = document.getElementById('new-task-input'); const v = el.value.trim(); if (!v) return; appData.tasks.unshift({ id: 't' + Date.now(), text: v, done: false }); el.value = ''; saveData(); renderTasks(); renderHomePriorities(); }
+        function toggleTask(id) { const t = appData.tasks.find(x => x.id === id); if (t) { t.done = !t.done; saveData(); renderTasks(); renderHomePriorities(); } }
+        function deleteTask(id) { appData.tasks = appData.tasks.filter(x => x.id !== id); saveData(); renderTasks(); renderHomePriorities(); }
+
+        function saveGratitude() { appData.gratitude = document.getElementById('gratitude-note').value; saveData(); const el = document.getElementById('gratitude-saved'); el.style.opacity = '1'; setTimeout(() => el.style.opacity = '0', 1600); }
+
+        function renderGoals() {
+            document.getElementById('goals-container').innerHTML = appData.goals.map(g => `
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-[#FDE68A] text-xs font-semibold border border-[#FDE68A]/30">${g.category}</span>
+                            <button onclick="deleteGoal('${g.id}')" class="text-muted p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white">${g.title}</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm"><span class="text-muted">Progression</span><span class="font-bold text-[#F6DCE4]">${g.progress}%</span></div>
+                        <input type="range" min="0" max="100" value="${g.progress}" oninput="updateGoalProgress('${g.id}', this.value)" class="w-full">
+                    </div>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+        function updateGoalProgress(id, v) { const g = appData.goals.find(x => x.id === id); if (g) { g.progress = Number(v); saveData(); renderGoals(); } }
+        function openGoalModal() { document.getElementById('goal-modal').classList.replace('hidden', 'flex'); }
+        function closeModal(id) { document.getElementById(id).classList.replace('flex', 'hidden'); }
+        function addGoal(e) { e.preventDefault(); const title = document.getElementById('goal-title').value.trim(); const category = document.getElementById('goal-category').value; if (!title) return; appData.goals.push({ id: 'g' + Date.now(), title, category, progress: 0 }); document.getElementById('goal-title').value = ''; closeModal('goal-modal'); saveData(); renderGoals(); }
+        function deleteGoal(id) { appData.goals = appData.goals.filter(g => g.id !== id); saveData(); renderGoals(); }
+
+        function renderLists() {
+            document.getElementById('lists-container').innerHTML = appData.lists.map(list => `
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card flex flex-col">
+                    <h3 class="font-serif text-lg font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="${list.icon}" class="w-5 h-5 text-[#FDE68A]"></i> ${list.title}</h3>
+                    <form onsubmit="addListItem(event, '${list.id}')" class="flex items-center gap-2 mb-4">
+                        <input id="input-${list.id}" type="text" placeholder="Ajouter..." class="flex-1 h-10 px-3.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white">
+                        <button type="submit" class="h-10 px-3.5 rounded-xl bg-[#FDE68A] text-[#1B0D30] text-sm font-semibold"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                    </form>
+                    <div class="space-y-2 flex-1">${list.items.map(it => `
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/10 border border-white/15">
+                            <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                                <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleListItem('${list.id}', '${it.id}')" class="custom-checkbox appearance-none w-4 h-4 rounded border-2 border-[#F6DCE4] bg-white/10 shrink-0">
+                                <span class="text-sm ${it.done ? 'line-through text-muted' : 'text-white'}">${it.text}</span>
+                            </label>
+                            <button onclick="deleteListItem('${list.id}', '${it.id}')" class="text-muted p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                        </div>`).join('')}</div>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+        function addListItem(e, listId) { e.preventDefault(); const el = document.getElementById(`input-${listId}`); const v = el.value.trim(); if (!v) return; appData.lists.find(l => l.id === listId)?.items.push({ id: 'li' + Date.now(), text: v, done: false }); el.value = ''; saveData(); renderLists(); }
+        function toggleListItem(listId, itemId) { const it = appData.lists.find(l => l.id === listId)?.items.find(i => i.id === itemId); if (it) { it.done = !it.done; saveData(); renderLists(); } }
+        function deleteListItem(listId, itemId) { const l = appData.lists.find(x => x.id === listId); if (l) { l.items = l.items.filter(i => i.id !== itemId); saveData(); renderLists(); } }
+
+        function renderVision() {
+            document.getElementById('vision-grid').innerHTML = appData.vision.map(v => `
+                <div class="relative rounded-3xl p-6 bg-gradient-to-br ${v.bg} border border-[#F6DCE4]/30 shadow-card flex flex-col justify-between min-h-[175px] group">
+                    <button onclick="deleteVision('${v.id}')" class="absolute top-3 right-3 p-1.5 rounded-full bg-black/30 text-white opacity-0 group-hover:opacity-100 transition-opacity"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    <div class="text-4xl mb-3">${v.emoji}</div>
+                    <div><h3 class="font-serif text-xl font-bold text-white mb-1">${v.title}</h3><p class="text-sm text-[#F6DCE4] leading-relaxed">${v.affirmation}</p></div>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+        function openVisionModal() { document.getElementById('vision-modal').classList.replace('hidden', 'flex'); }
+        function addVision(e) { e.preventDefault(); const title = document.getElementById('vision-title').value.trim(); const affirmation = document.getElementById('vision-affirmation').value.trim(); const emoji = document.getElementById('vision-emoji').value.trim() || '✨'; if (!title) return; appData.vision.push({ id: 'v' + Date.now(), title, affirmation, emoji, bg: 'from-[#F6DCE4]/25 to-[#9333EA]/25' }); document.getElementById('vision-title').value = ''; document.getElementById('vision-affirmation').value = ''; closeModal('vision-modal'); saveData(); renderVision(); }
+        function deleteVision(id) { appData.vision = appData.vision.filter(v => v.id !== id); saveData(); renderVision(); }
+
+        function renderLifeBalance() {
+            document.getElementById('life-balance-container').innerHTML = appData.lifeBalance.map(lb => `
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-sm"><span class="text-white">${lb.label}</span><span class="font-bold text-[#FDE68A]">${lb.score}/10</span></div>
+                    <input type="range" min="0" max="10" step="0.5" value="${lb.score}" oninput="updateLifeBalance('${lb.id}', this.value)" class="w-full">
+                </div>`).join('');
+        }
+        function updateLifeBalance(id, v) { const lb = appData.lifeBalance.find(x => x.id === id); if (lb) { lb.score = Number(v); saveData(); renderLifeBalance(); } }
+        function saveReflections() { appData.reflectionProud = document.getElementById('reflection-proud').value; appData.reflectionImprove = document.getElementById('reflection-improve').value; saveData(); }
+
+        function renderAll() {
+            document.body.classList.toggle('reduced-motion', appData.reducedMotion);
+            document.getElementById('motion-btn-d').textContent = `Anim : ${appData.reducedMotion ? 'OFF' : 'ON'}`;
+            setFormattedDate();
+            document.getElementById('gratitude-note').value = appData.gratitude || '';
+            document.getElementById('reflection-proud').value = appData.reflectionProud || '';
+            document.getElementById('reflection-improve').value = appData.reflectionImprove || '';
+            updateKPIs(); renderHomePriorities(); renderWeeklyCharts(); renderRoutine(); renderHabits(); renderTasks(); renderGoals(); renderLists(); renderVision(); renderLifeBalance();
+            lucide.createIcons();
+        }
+        window.addEventListener('DOMContentLoaded', () => { renderAll(); setInterval(() => spawnPetals(3), 5500); });
+    </script>
 </body>
 </html>
